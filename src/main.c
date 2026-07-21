@@ -1,5 +1,7 @@
+#include "minirt.h"
+
 int	main(int argc, char *argv[])
 {
 	//hi 
-	return (SUCCESS);
+	return (EXIT_SUCCESS);
 }

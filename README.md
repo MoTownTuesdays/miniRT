@@ -1,4 +1,4 @@
-*This project has been created as part of the 42 curriculum by <font color="#46970f">mhamedin</font> , <font color="#b04242">pbindl</font>.*
+*This project has been created as part of the 42 curriculum by mhamedin , pbindl.*
 
 # miniRT
 
