@@ -7,6 +7,7 @@
 #include <stdbool.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <unistd.h>
 
 #define AMBIENT_LIGHTING "A"
 #define CAMERA "C"
@@ -21,9 +22,8 @@ bool skip_spaces(char **s) {
       if (!s || !*s)
             return false;
 
-      while (ft_isspace(**s)) {
+      while (ft_isspace(**s))
             (*s)++;
-      }
       return **s != 0;
 }
 
@@ -46,14 +46,16 @@ float atof_range(char **s, float lower, float upper) {
 }
 
 int atoi_range(char **s, int lower, int upper) {
+      bool digit_present = false;
       int out = ft_atoi(*s);
       while (ft_isspace(**s))
             (*s)++;
       *s += **s == '-';
-      while (ft_isdigit(**s))
+      while (ft_isdigit(**s)) {
+            digit_present = true;
             (*s)++;
-
-      if ((out < lower || out > upper) && lower != upper)
+      }
+      if (!digit_present || ((out < lower || out > upper) && lower != upper))
             errno = EINVAL;
       return out;
 }
@@ -223,7 +225,26 @@ bool parse_sphere(char *s, t_sphere ***spheres) {
       return sp->rgb >= 0 && errno == 0;
 }
 
+bool check_duplicate(char *identifier) {
+      static bool camera = false;
+      static bool ambient_light = false;
+      static bool light = false;
+
+      bool duplicate;
+      duplicate = (camera && *identifier == *CAMERA) ||
+                  (ambient_light && *identifier == *AMBIENT_LIGHTING) ||
+                  (light && *identifier == *LIGHT);
+
+      camera = camera || *identifier == *CAMERA;
+      ambient_light = ambient_light || *identifier == *AMBIENT_LIGHTING;
+      light = light || *identifier == *LIGHT;
+
+      return duplicate;
+}
+
 bool parse_by_identifier(char *s, t_scene *scene) {
+      if (check_duplicate(s))
+            return false;
       if (*s == *AMBIENT_LIGHTING) {
             s++;
             if (!skip_spaces(&s))
