@@ -1,6 +1,6 @@
 [submodule "libft"]
 	path = libft
-	url = ssh://git@codeberg.org/Phoeniqz/libft.git
+	url = https://codeberg.org/Phoeniqz/libft.git
 [submodule "get_next_line"]
 	path = get_next_line
-	url = ssh://git@codeberg.org/Phoeniqz/get_next_line.git
+	url = https://codeberg.org/Phoeniqz/get_next_line.git
