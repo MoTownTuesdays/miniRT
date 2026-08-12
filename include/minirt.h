@@ -7,8 +7,10 @@
 # include <stdio.h>
 # include <math.h>
 # include "libft/libft.h"
+# include "minilibx-linux/mlx.h"
 
-void	*gc_malloc(size_t size, t_minirt *rt);
+# define WIN_WIDTH		1920
+# define WIN_HEIGHT		1080
 
 // VECTOR
 typedef struct s_vec3
@@ -89,7 +91,6 @@ typedef	struct	s_minirt
 {
 	void	*mlx_ptr;
 	void	*mlx_win;
-	t_list	*garbage_collector; // change the name of this if neccesary
 }	t_minirt;
 
 #endif
