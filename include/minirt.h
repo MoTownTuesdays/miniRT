@@ -6,6 +6,7 @@
 # include <stdlib.h>
 # include <stdio.h>
 # include <math.h>
+# include <stdint.h> // for uint8_t1
 # include "libft/libft.h"
 # include "minilibx-linux/mlx.h"
 
@@ -38,59 +39,104 @@ inline	double	vec_pdot(t_vec3 *v1, t_vec3 *v2);
 // RAY
 typedef struct s_ray
 {
-	t_vec3	origin;
-	t_vec3	direction;
-}	t_ray;
+	t_vec3			origin;
+	t_vec3			direction;
+}					t_ray;
 
 // returns point on r that is d units in front of r's origin.
-inline t_vec3	ray_at(t_ray *r, double d);
+inline t_vec3		ray_at(t_ray *r, float d);
 
 // SPHERE
 typedef struct s_sphere
 {
-	t_vec3	center;
-	double	radius;
-}	t_sphere;
+	t_vec3			center;
+	float			radius;
+	int				rgb;
+}					t_sphere;
 
 // returns true if there is an intersection between ray and sp, stores the
 // coords of the intersection in intersection_point
-bool	sp_get_intersection(const t_sphere *sp, const t_ray *ray,
-					t_vec3 *intersection_point);
+bool				sp_get_intersection(const t_sphere *sp, const t_ray *ray,
+						t_vec3 *intersection_point);
 
 // CYLINDER
 typedef struct s_cylinder
 {
-	t_vec3	center;
-	t_vec3	top;
-	double	radius;
-	double	height;
-}	t_cylinder;
+	t_vec3			center;
+	t_vec3			axis;
+	float			radius;
+	float			height;
+	int				rgb;
+}					t_cylinder;
 
 // returns true if there is an intersection between ray and cy, stores the
 // coords of the intersection in intersection_point
-bool	cy_get_intersection(const t_cylinder *cy, const t_ray *ray,
-					t_vec3 *intersection_point);
+bool				cy_get_intersection(const t_cylinder *cy, const t_ray *ray,
+						t_vec3 *intersection_point);
 
 // PLANE
 typedef struct s_plane
 {
-	t_vec3	center;
-	t_vec3	top;
-	double	width;
-	double	height;
-}	t_plane;
+	t_vec3			point;
+	t_vec3			normal_vec;
+	int				rgb;
+}					t_plane;
 
 // returns true if there is an intersection between ray and pl, stores the
 // coords of the intersection in intersection_point
-bool	pl_get_intersection(const t_plane *pl, const t_ray *ray,
-					t_vec3 *intersection_point);
+bool				pl_get_intersection(const t_plane *pl, const t_ray *ray,
+						t_vec3 *intersection_point);
+
+typedef struct s_light
+{
+	t_vec3			center;
+	float			brightness;
+	int				rgb;
+}					t_light;
+
+typedef struct s_ambient_light
+{
+	float			brightness;
+	int				rgb;
+}					t_ambient_light;
+
+typedef struct s_camera
+{
+	int				fov;
+	t_vec3			viewpoint;
+	t_vec3			orientation_vector;
+}					t_camera;
+
+typedef struct s_scene
+{
+	t_cylinder		**cylinders;
+	t_sphere		**spheres;
+	t_plane			**planes;
+	t_light			light;
+	t_ambient_light	ambient_light;
+	t_camera		camera;
+}					t_scene;
+
+void				scene_free(t_scene *scene);
+t_scene				*parse_rt_file(int fd);
+void				print_scene(const t_scene *scene);
 
 
+# define KEY_ESC		65307
+# define MLX_ERROR		-1
 
-typedef	struct	s_minirt
+typedef	struct	s_mlx_data
 {
 	void	*mlx_ptr;
 	void	*mlx_win;
-}	t_minirt;
+}	t_mlx_data;
+
+// to init the mlx_win
+int			init_mlx_win(t_mlx_data *rt);
+
+//This code will simply encode
+// the red, green, and blue values into the returned integer.
+inline int	encode_rgb(uint8_t red, uint8_t green, uint8_t blue);
+
 
 #endif
