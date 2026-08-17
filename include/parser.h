@@ -6,14 +6,14 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/07 19:09:54 by pbindl            #+#    #+#             */
-/*   Updated: 2026/08/12 16:56:19 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/08/17 16:49:22 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef PARSER_H
 # define PARSER_H
 
-# include "../../include/minirt.h"
+# include "minirt.h"
 # include <float.h>
 
 # define AMBIENT_LIGHTING	"A"

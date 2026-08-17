@@ -12,7 +12,7 @@ double	vec_pdot(t_vec3 *v1, t_vec3 *v2)
 
 t_vec3	*vec_dup(t_vec3 *vec)
 {
-
+	
 }
 
 t_vec3	*vec_add_scalar(t_vec3 *vec, double f)

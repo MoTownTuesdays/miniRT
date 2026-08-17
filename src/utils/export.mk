@@ -1,6 +1,4 @@
-VPATH += $(SRC_DIR)/utils
+VPATH += $(SRC_DIR)/math
 
 SRC += \
 	scene.c \
-	vec_ops.c \
-	vec_ops_1.c

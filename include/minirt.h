@@ -128,7 +128,8 @@ void				print_scene(const t_scene *scene);
 typedef	struct	s_mlx_data
 {
 	void	*mlx_ptr;
-	void	*mlx_win;
+	void	*win_ptr;
+	void	*img;
 }	t_mlx_data;
 
 // to init the mlx_win
