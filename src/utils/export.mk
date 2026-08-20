@@ -1,4 +1,4 @@
 VPATH += $(SRC_DIR)/math
 
 SRC += \
-	scene.c \
+	free_scene.c \

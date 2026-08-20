@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   vec_ops.c                                          :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/08/19 11:50:24 by mhamedin          #+#    #+#             */
+/*   Updated: 2026/08/19 11:50:26 by mhamedin         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "minirt.h"
 
 double	vec_magnitude(t_vec3 *vec)
@@ -12,7 +24,7 @@ double	vec_pdot(t_vec3 *v1, t_vec3 *v2)
 
 t_vec3	*vec_dup(t_vec3 *vec)
 {
-	
+
 }
 
 t_vec3	*vec_add_scalar(t_vec3 *vec, double f)

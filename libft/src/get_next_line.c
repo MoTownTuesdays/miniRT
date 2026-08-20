@@ -6,11 +6,12 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/13 17:59:06 by mhamedin          #+#    #+#             */
-/*   Updated: 2025/08/13 16:24:45 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/08/19 12:37:56 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
+#include <fcntl.h>
 
 char	*fill_buffer(int fd, char *buffer)
 {

@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   vec_ops_1.c                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/08/19 11:50:17 by mhamedin          #+#    #+#             */
+/*   Updated: 2026/08/20 14:53:03 by mhamedin         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "minirt.h"
 
 t_vec3	*vec_pscalar(t_vec3 *dst, double mult)
@@ -14,3 +26,19 @@ t_vec3	*vec_pcross(t_vec3 *v1, const t_vec3 *v2)
 		v1->z = tmp.x * v2->y - tmp.y * v2->x, v1);
 }
 
+t_vec3	*normalize(t_vec3 *src)
+{
+	double	magnitude;
+	t_vec3	*out;
+
+	out = malloc (sizeof(t_vec3));
+	if (!out)
+		return (NULL);
+	magnitude = vec_magnitude(src);
+	if (magnitude == 0)
+		return (NULL);
+	out->x = src->x / magnitude;
+	out->y = src->y / magnitude;
+	out->z = src->z / magnitude;
+	return (out);
+}

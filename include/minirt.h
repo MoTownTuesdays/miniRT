@@ -2,16 +2,19 @@
 # define MINIRT_H
 
 # include <stdbool.h>
-# include <fcntl.h>
 # include <stdlib.h>
 # include <stdio.h>
 # include <math.h>
 # include <stdint.h> // for uint8_t1
+# include <errno.h>
 # include "libft/libft.h"
 # include "minilibx-linux/mlx.h"
 
 # define WIN_WIDTH		1920
 # define WIN_HEIGHT		1080
+
+
+# define PARSER_FAILURE_MSG		"The Config File is of bad Format.\n"
 
 // VECTOR
 typedef struct s_vec3
@@ -20,6 +23,9 @@ typedef struct s_vec3
 	double	x;
 	double	z;
 }	t_vec3;
+
+// use for when it's point vs a vector
+typedef t_vec3	t_point3;
 
 // makes a copy of v
 inline	t_vec3	*vec_dup(t_vec3 *v);
@@ -35,11 +41,13 @@ inline	t_vec3	*vec_pcross(t_vec3 *v1, const t_vec3 *v2);
 inline	double	vec_magnitude(t_vec3 *vec);
 // dot product of two vectors
 inline	double	vec_pdot(t_vec3 *v1, t_vec3 *v2);
+// normlizing a vector
+t_vec3	*normalize(t_vec3 *src);
 
 // RAY
 typedef struct s_ray
 {
-	t_vec3			origin;
+	t_point3		origin;
 	t_vec3			direction;
 }					t_ray;
 
@@ -49,7 +57,7 @@ inline t_vec3		ray_at(t_ray *r, float d);
 // SPHERE
 typedef struct s_sphere
 {
-	t_vec3			center;
+	t_point3		center;
 	float			radius;
 	int				rgb;
 }					t_sphere;
@@ -62,7 +70,7 @@ bool				sp_get_intersection(const t_sphere *sp, const t_ray *ray,
 // CYLINDER
 typedef struct s_cylinder
 {
-	t_vec3			center;
+	t_point3		center;
 	t_vec3			axis;
 	float			radius;
 	float			height;
@@ -77,7 +85,7 @@ bool				cy_get_intersection(const t_cylinder *cy, const t_ray *ray,
 // PLANE
 typedef struct s_plane
 {
-	t_vec3			point;
+	t_point3		point;
 	t_vec3			normal_vec;
 	int				rgb;
 }					t_plane;
@@ -89,7 +97,7 @@ bool				pl_get_intersection(const t_plane *pl, const t_ray *ray,
 
 typedef struct s_light
 {
-	t_vec3			center;
+	t_point3		center;
 	float			brightness;
 	int				rgb;
 }					t_light;
@@ -103,9 +111,20 @@ typedef struct s_ambient_light
 typedef struct s_camera
 {
 	int				fov;
-	t_vec3			viewpoint;
-	t_vec3			orientation_vector;
+	t_point3		viewpoint;
+	t_vec3			orientation;
 }					t_camera;
+
+typedef struct s_viewport
+{
+	t_point3	center;
+	t_vec3		right;
+	t_vec3		left;
+	double		width;
+	double		height;
+	double		pxl_width;
+	double		pxl_height;
+}	t_viewport;
 
 typedef struct s_scene
 {
@@ -117,26 +136,33 @@ typedef struct s_scene
 	t_camera		camera;
 }					t_scene;
 
-void				scene_free(t_scene *scene);
-t_scene				*parse_rt_file(int fd);
-void				print_scene(const t_scene *scene);
+void	scene_free(t_scene *scene);
+bool	parse_rt_file(int fd, t_scene *sc);
+void	print_scene(const t_scene *scene);
 
 
 # define KEY_ESC		65307
-# define MLX_ERROR		-1
 
-typedef	struct	s_mlx_data
+typedef struct s_img
+{
+	void	*ptr;
+	char	*addr;
+	int		bpp; //bits per pixel
+	int		line_len;
+	int		endian;
+}	t_img;
+
+typedef struct s_mlx_data
 {
 	void	*mlx_ptr;
 	void	*win_ptr;
-	void	*img;
-}	t_mlx_data;
+	t_img	img;
+}	t_mlx;
 
 // to init the mlx_win
-int			init_mlx_win(t_mlx_data *rt);
+bool	init_mlx_win(t_mlx *data);
 
-//This code will simply encode
-// the red, green, and blue values into the returned integer.
+//This simply encodes red, green, and blue values into returned integer.
 inline int	encode_rgb(uint8_t red, uint8_t green, uint8_t blue);
 
 

@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/17 19:48:43 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/05/17 17:07:06 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/08/19 12:37:47 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,6 @@
 # endif
 
 # include <unistd.h>
-# include <fcntl.h>
 # include <stdlib.h>
 # include <stdint.h>
 

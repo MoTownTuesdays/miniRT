@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/07 19:09:54 by pbindl            #+#    #+#             */
-/*   Updated: 2026/08/17 16:49:22 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/08/19 12:40:10 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,6 +15,8 @@
 
 # include "minirt.h"
 # include <float.h>
+// Norminette missdetects the "float" in float.h,
+// see https://github.com/42School/norminette/issues/470
 
 # define AMBIENT_LIGHTING	"A"
 # define CAMERA				"C"
@@ -25,6 +27,7 @@
 
 bool	ft_isspace(char c);
 bool	skip_spaces(char **s);
+void	drain_gnl(int fd);
 
 int		atoi_range(char **s, int lower, int upper);
 float	atof_range(char **s, float lower, float upper);
@@ -38,10 +41,6 @@ bool	parse_plane(char *s, t_plane ***planes);
 bool	parse_cylinder(char *s, t_cylinder ***cylinders);
 bool	parse_sphere(char *s, t_sphere ***spheres);
 
-bool	check_duplicate(char *identifier);
-char	*get_identifier(char **s);
-
-bool	parse_by_identifier(char *s, t_scene *scene);
-t_scene	*parse_rt_file(int fd);
+bool	parse_rt_file(int fd, t_scene *sc);
 
 #endif

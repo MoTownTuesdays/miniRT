@@ -1,16 +1,16 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   scene.c                                            :+:      :+:    :+:   */
+/*   free_scene.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: pbindl <pbindl@student.42berlin.de>        +#+  +:+       +#+        */
+/*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/07 19:21:25 by pbindl            #+#    #+#             */
-/*   Updated: 2026/08/07 20:32:38 by pbindl           ###   ########.fr       */
+/*   Updated: 2026/08/19 12:34:29 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../../include/minirt.h"
+#include "minirt.h"
 
 void	scene_free(t_scene *scene)
 {
@@ -28,5 +28,5 @@ void	scene_free(t_scene *scene)
 	while (scene->planes && scene->planes[i])
 		free(scene->planes[i++]);
 	free(scene->planes);
-	free(scene);
+	//free(scene);
 }
