@@ -6,10 +6,9 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/19 17:18:59 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/08/19 17:19:09 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/08/21 13:59:50 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "render.h"
-
+#include "minirt.h"
 

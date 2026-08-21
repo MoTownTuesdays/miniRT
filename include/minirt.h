@@ -13,6 +13,8 @@
 # define WIN_WIDTH		1920
 # define WIN_HEIGHT		1080
 
+# define EPILSON		1e-10
+# define VP_ARBITRARY 	1
 
 # define PARSER_FAILURE_MSG		"The Config File is of bad Format.\n"
 
@@ -24,96 +26,100 @@ typedef struct s_vec3
 	double	z;
 }	t_vec3;
 
-// use for when it's point vs a vector
+// use for when it's point and not a vector
 typedef t_vec3	t_point3;
 
-// makes a copy of v
-inline	t_vec3	*vec_dup(t_vec3 *v);
-// add src to dst, result is stored in dst, dst is returned
-inline	t_vec3	*vec_add(t_vec3 *dst, const t_vec3 *src);
-// add f to dst, result gets stored in dst, dst is returned
-inline	t_vec3	*vec_add_scalar(t_vec3 *dst, double f);
-// scalar product of dst and f, result is stored in dst, dst is returned
-inline	t_vec3	*vec_pscalar(t_vec3 *dst, double mult);
-// cross product of v1 and v2, result is stored in v1, v1 is returned
-inline	t_vec3	*vec_pcross(t_vec3 *v1, const t_vec3 *v2);
+// add src to dst
+inline	t_vec3	vec_add(t_vec3 dst, t_vec3 src);
+// scalar product of dst and f
+inline	t_vec3	vec_scalar(t_vec3 dst, double mult);
+// cross product of v1 and v2
+t_vec3	vec_cross(t_vec3 v1, t_vec3 v2);
 //magnitude of the vector v
-inline	double	vec_magnitude(t_vec3 *vec);
+inline	double	vec_magnitude(t_vec3 vec);
 // dot product of two vectors
-inline	double	vec_pdot(t_vec3 *v1, t_vec3 *v2);
+inline	double	vec_dot(t_vec3 v1, t_vec3 v2);
 // normlizing a vector
-t_vec3	*normalize(t_vec3 *src);
+t_vec3	vec_normalize(t_vec3 src);
+
+// not sure if it'll be needed
+bool	is_parallel_cross(t_vec3 v1, t_vec3 v2);
+
+inline bool	is_parallel_dot(t_vec3 v1, t_vec3 v2);
 
 // RAY
 typedef struct s_ray
 {
-	t_point3		origin;
-	t_vec3			direction;
-}					t_ray;
+	t_point3	origin;
+	t_vec3		direction;
+}	t_ray;
 
 // returns point on r that is d units in front of r's origin.
-inline t_vec3		ray_at(t_ray *r, float d);
+inline t_point3		ray_at(t_ray *r, double d);
 
 // SPHERE
 typedef struct s_sphere
 {
-	t_point3		center;
-	float			radius;
-	int				rgb;
-}					t_sphere;
+	t_point3	center;
+	double		radius;
+	int			rgb;
+}	t_sphere;
 
 // returns true if there is an intersection between ray and sp, stores the
-// coords of the intersection in intersection_point
+// point of the intersection in hit_point
 bool				sp_get_intersection(const t_sphere *sp, const t_ray *ray,
-						t_vec3 *intersection_point);
+						t_point3 *hit_point);
 
 // CYLINDER
 typedef struct s_cylinder
 {
-	t_point3		center;
-	t_vec3			axis;
-	float			radius;
-	float			height;
-	int				rgb;
-}					t_cylinder;
+	t_point3	center;
+	t_vec3		axis;
+	double		radius;
+	double		height;
+	int			rgb;
+}	t_cylinder;
 
 // returns true if there is an intersection between ray and cy, stores the
-// coords of the intersection in intersection_point
+// coords of the intersection in hit_point
 bool				cy_get_intersection(const t_cylinder *cy, const t_ray *ray,
-						t_vec3 *intersection_point);
+						t_point3 *hit_point);
 
 // PLANE
 typedef struct s_plane
 {
-	t_point3		point;
-	t_vec3			normal_vec;
-	int				rgb;
-}					t_plane;
+	t_point3	point;
+	t_vec3		normal_vec;
+	int			rgb;
+}	t_plane;
 
 // returns true if there is an intersection between ray and pl, stores the
-// coords of the intersection in intersection_point
+// coords of the intersection in hit_point
 bool				pl_get_intersection(const t_plane *pl, const t_ray *ray,
-						t_vec3 *intersection_point);
+						t_point3 *hit_point);
 
 typedef struct s_light
 {
-	t_point3		center;
-	float			brightness;
-	int				rgb;
-}					t_light;
+	t_point3	center;
+	float		brightness;
+	int			rgb;
+}	t_light;
 
 typedef struct s_ambient_light
 {
-	float			brightness;
-	int				rgb;
-}					t_ambient_light;
+	double	brightness;
+	int		rgb;
+}	t_ambient_light;
 
 typedef struct s_camera
 {
-	int				fov;
-	t_point3		viewpoint;
-	t_vec3			orientation;
-}					t_camera;
+	double		fov;
+	t_point3	viewpoint;
+	t_vec3		orientation;
+	t_vec3		forward;
+	t_vec3		right;
+	t_vec3		up;
+}	t_camera;
 
 typedef struct s_viewport
 {
