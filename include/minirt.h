@@ -10,11 +10,15 @@
 # include "libft/libft.h"
 # include "minilibx-linux/mlx.h"
 
-# define WIN_WIDTH		1920
-# define WIN_HEIGHT		1080
+# define WIN_WIDTH			1920
+# define WIN_HEIGHT			1080
 
-# define EPILSON		1e-10
-# define VP_ARBITRARY 	1
+// a small value so comparsion wouldn't be with zero when needed
+# define EPILSON			1e-10
+
+// distance from camera to viewport.
+// arbitrary chosen 1 to make FOV easier to calculate
+# define VIEWPORT_DISTANCE 	1
 
 # define PARSER_FAILURE_MSG		"The Config File is of bad Format.\n"
 
@@ -31,6 +35,8 @@ typedef t_vec3	t_point3;
 
 // add src to dst
 inline	t_vec3	vec_add(t_vec3 dst, t_vec3 src);
+// subtract v1 from v2
+inline	t_vec3	vec_subtract(t_vec3 v1, t_vec3 v2);
 // scalar product of dst and f
 inline	t_vec3	vec_scalar(t_vec3 dst, double mult);
 // cross product of v1 and v2
@@ -117,15 +123,14 @@ typedef struct s_camera
 	t_point3	viewpoint;
 	t_vec3		orientation;
 	t_vec3		forward;
-	t_vec3		right;
-	t_vec3		up;
+	t_vec3		right; /* vec pointing horizontally across camera's view */
+	t_vec3		up; /* camera's actual up direction */
 }	t_camera;
 
 typedef struct s_viewport
 {
 	t_point3	center;
-	t_vec3		right;
-	t_vec3		left;
+	t_vec3		top_left; /* choosen cuz mlx_image coordinates start at (0, 0) top-left */
 	double		width;
 	double		height;
 	double		pxl_width;
@@ -140,6 +145,7 @@ typedef struct s_scene
 	t_light			light;
 	t_ambient_light	ambient_light;
 	t_camera		camera;
+	t_viewport		viewport;
 }					t_scene;
 
 void	scene_free(t_scene *scene);
@@ -171,5 +177,6 @@ bool	init_mlx_win(t_mlx *data);
 //This simply encodes red, green, and blue values into returned integer.
 inline int	encode_rgb(uint8_t red, uint8_t green, uint8_t blue);
 
+inline double	degree_to_radian(double degree);
 
 #endif

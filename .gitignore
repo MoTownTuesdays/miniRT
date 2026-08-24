@@ -61,5 +61,8 @@ dkms.conf
 # ccls
 .ccls-cache/*
 
+# vs code config files
+.vscode/*
+
 miniRT
 build/
