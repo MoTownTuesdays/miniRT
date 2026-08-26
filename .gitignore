@@ -58,3 +58,8 @@ dkms.conf
 # debug information files
 *.dwo
 
+# ccls
+.ccls-cache/*
+
+miniRT
+build/
