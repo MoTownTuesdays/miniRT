@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/19 11:50:17 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/08/21 17:36:46 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/08/25 16:37:20 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,11 +33,6 @@ t_vec3	vec_normalize(t_vec3 src)
 	src.y /= magnitude;
 	src.z /= magnitude;
 	return (src);
-}
-
-t_point3	ray_at(t_ray *r, double d)
-{
-	return (vec_add(r->origin, vec_scalar(r->direction, d)));
 }
 
 bool	is_parallel_cross(t_vec3 v1, t_vec3 v2)

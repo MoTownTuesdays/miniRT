@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/07 19:09:54 by pbindl            #+#    #+#             */
-/*   Updated: 2026/08/19 12:40:10 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/08/25 16:35:16 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,12 +18,14 @@
 // Norminette missdetects the "float" in float.h,
 // see https://github.com/42School/norminette/issues/470
 
-# define AMBIENT_LIGHTING	"A"
-# define CAMERA				"C"
-# define LIGHT				"L"
-# define SPHERE				"sp"
-# define PLANE				"pl"
-# define CYLINDER			"cy"
+# define PARSER_FAILURE_MSG		"The Config File is of bad Format.\n"
+
+# define AMBIENT_LIGHTING		"A"
+# define CAMERA					"C"
+# define LIGHT					"L"
+# define SPHERE					"sp"
+# define PLANE					"pl"
+# define CYLINDER				"cy"
 
 bool	ft_isspace(char c);
 bool	skip_spaces(char **s);

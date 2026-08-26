@@ -10,17 +10,10 @@
 # include "libft/libft.h"
 # include "minilibx-linux/mlx.h"
 
+//mlx window Width
 # define WIN_WIDTH			1920
+//mlx window height
 # define WIN_HEIGHT			1080
-
-// a small value so comparsion wouldn't be with zero when needed
-# define EPILSON			1e-10
-
-// distance from camera to viewport.
-// arbitrary chosen 1 to make FOV easier to calculate
-# define VIEWPORT_DISTANCE 	1
-
-# define PARSER_FAILURE_MSG		"The Config File is of bad Format.\n"
 
 // VECTOR
 typedef struct s_vec3
@@ -178,5 +171,12 @@ bool	init_mlx_win(t_mlx *data);
 inline int	encode_rgb(uint8_t red, uint8_t green, uint8_t blue);
 
 inline double	degree_to_radian(double degree);
+void			init_camera(t_camera *camera);
+void			init_viewport(t_viewport *viewport, t_camera *camera);
+t_point3		get_pixel_point(t_camera *camera, t_viewport viewport, int x, int y);
+void			test_rays(t_camera *cam, t_viewport *vp, int x, int y);
+
+
+t_ray	make_ray(t_camera *camera, t_point3 pixel_point);
 
 #endif

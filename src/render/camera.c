@@ -6,11 +6,12 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/19 18:01:01 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/08/24 17:04:21 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/08/25 16:35:06 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minirt.h"
+#include "render.h"
 
 void	init_camera(t_camera *camera)
 {
@@ -59,11 +60,3 @@ t_point3	get_pixel_point(t_camera *camera, t_viewport viewport, int x, int y)
 	return (point);
 }
 
-t_ray	make_ray(t_camera *camera, t_point3 pixel_point)
-{
-	t_ray	ray;
-
-	ray.origin = camera->viewpoint;
-	ray.direction = vec_normalize(vec_subtract(pixel_point, camera->viewpoint))
-	return (ray);
-}
