@@ -26,6 +26,7 @@ typedef struct s_vec3
 // use for when it's point and not a vector
 typedef t_vec3	t_point3;
 
+inline	double	square(double x);
 // add src to dst
 inline	t_vec3	vec_add(t_vec3 dst, t_vec3 src);
 // subtract v1 from v2
@@ -33,7 +34,7 @@ inline	t_vec3	vec_subtract(t_vec3 v1, t_vec3 v2);
 // scalar product of dst and f
 inline	t_vec3	vec_scalar(t_vec3 dst, double mult);
 // cross product of v1 and v2
-t_vec3	vec_cross(t_vec3 v1, t_vec3 v2);
+inline t_vec3	vec_cross(t_vec3 v1, t_vec3 v2);
 //magnitude of the vector v
 inline	double	vec_magnitude(t_vec3 vec);
 // dot product of two vectors
@@ -73,7 +74,7 @@ bool				sp_get_intersection(const t_sphere *sp, const t_ray *ray,
 typedef struct s_cylinder
 {
 	t_point3	center;
-	t_vec3		axis;
+	t_vec3		normal;
 	double		radius;
 	double		height;
 	int			rgb;
@@ -88,7 +89,7 @@ bool				cy_get_intersection(const t_cylinder *cy, const t_ray *ray,
 typedef struct s_plane
 {
 	t_point3	point;
-	t_vec3		normal_vec;
+	t_vec3		normal;
 	int			rgb;
 }	t_plane;
 
@@ -147,6 +148,7 @@ void	print_scene(const t_scene *scene);
 
 
 # define KEY_ESC		65307
+
 
 typedef struct s_img
 {

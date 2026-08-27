@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/19 11:50:24 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/08/24 17:03:13 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/08/26 15:30:29 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,15 +24,15 @@ double	vec_dot(t_vec3 v1, t_vec3 v2)
 
 t_vec3	vec_add(t_vec3 dst, t_vec3 src)
 {
-	return (dst.x += src.x, dst.y += src.y, dst.z += src.z, dst);
+	return ((t_vec3){dst.x += src.x, dst.y += src.y, dst.z += src.z});
 }
 
 t_vec3	vec_scalar(t_vec3 dst, double mult)
 {
-	return (dst.x *= mult, dst.y *= mult, dst.z *= mult, dst);
+	return ((t_vec3){dst.x *= mult, dst.y *= mult, dst.z *= mult});
 }
 
 t_vec3	vec_subtract(t_vec3 v1, t_vec3 v2)
 {
-	return (v1.x -= v2.x, v1.y -= v2.y, v1.z -= v2.z);
+	return ((t_vec3){v1.x -= v2.x, v1.y -= v2.y, v1.z -= v2.z});
 }
