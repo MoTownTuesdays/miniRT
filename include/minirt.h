@@ -30,7 +30,7 @@ inline	double	square(double x);
 // add src to dst
 inline	t_vec3	vec_add(t_vec3 dst, t_vec3 src);
 // subtract v1 from v2
-inline	t_vec3	vec_subtract(t_vec3 v1, t_vec3 v2);
+inline	t_vec3	vec_sub(t_vec3 v1, t_vec3 v2);
 // scalar product of dst and f
 inline	t_vec3	vec_scalar(t_vec3 dst, double mult);
 // cross product of v1 and v2
@@ -88,7 +88,7 @@ bool				cy_get_intersection(const t_cylinder *cy, const t_ray *ray,
 // PLANE
 typedef struct s_plane
 {
-	t_point3	point;
+	t_point3	center;
 	t_vec3		normal;
 	int			rgb;
 }	t_plane;

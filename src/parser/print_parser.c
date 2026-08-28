@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   print_parser.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: pbindl <pbindl@student.42berlin.de>        +#+  +:+       +#+        */
+/*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/07 19:14:31 by pbindl            #+#    #+#             */
-/*   Updated: 2026/08/07 19:17:15 by pbindl           ###   ########.fr       */
+/*   Updated: 2026/08/28 20:44:42 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -99,10 +99,10 @@ void	print_scene(const t_scene *scene)
 		{
 			printf("  [%zu]\n", i);
 			printf("    Point: ");
-			print_vec3(&scene->planes[i]->point);
+			print_vec3(&scene->planes[i]->center);
 			printf("\n");
 			printf("    Normal vector: ");
-			print_vec3(&scene->planes[i]->normal_vec);
+			print_vec3(&scene->planes[i]->normal);
 			printf("\n");
 			printf("    Color: ");
 			print_rgb(scene->planes[i]->rgb);

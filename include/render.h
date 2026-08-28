@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/19 17:19:14 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/08/26 15:35:35 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/08/28 21:00:04 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,6 +28,7 @@ typedef struct s_quadratic_solution
 }	t_quad;
 
 inline double	degree_to_radian(double degree);
-
+bool			set_closest_solution(double t1, double t2, double *solution);
+bool			solve_quadratic(t_quad *quad, double *discriminant);
 
 #endif

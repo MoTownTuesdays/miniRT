@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/19 17:18:59 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/08/25 16:37:22 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/08/28 20:13:50 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,7 @@ t_ray	make_ray(t_camera *camera, t_point3 pixel_point)
 	t_ray	ray;
 
 	ray.origin = camera->viewpoint;
-	ray.direction = vec_normalize(vec_subtract(pixel_point, camera->viewpoint))
+	ray.direction = vec_normalize(vec_sub(pixel_point, camera->viewpoint))
 	return (ray);
 }
 

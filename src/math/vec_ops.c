@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/19 11:50:24 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/08/26 15:30:29 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/08/28 20:13:18 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,7 +32,7 @@ t_vec3	vec_scalar(t_vec3 dst, double mult)
 	return ((t_vec3){dst.x *= mult, dst.y *= mult, dst.z *= mult});
 }
 
-t_vec3	vec_subtract(t_vec3 v1, t_vec3 v2)
+t_vec3	vec_sub(t_vec3 v1, t_vec3 v2)
 {
 	return ((t_vec3){v1.x -= v2.x, v1.y -= v2.y, v1.z -= v2.z});
 }
