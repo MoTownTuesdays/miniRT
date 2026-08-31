@@ -6,80 +6,96 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/28 12:59:54 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/08/28 21:05:14 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/08/31 16:06:59 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minirt.h"
 #include "render.h"
 
-static bool	is_solution_in_cy(const t_cylinder *cy, double t, t_ray *ray);
-static void	cy_set_cap_plane(
-				t_cylinder *cy,
-				t_plane *lower_pl,
-				t_plane *upper_pl);
+static bool	are_solutions_in_cy(const t_cylinder *cy, const t_ray *ray,
+				const t_quad *quad,double *solution);
+static bool	is_solution_in_cap(const t_cylinder *cy, const t_ray *ray,
+				const t_plane *cy_cap, double *solution);
+static void	cy_set_cap_plane( const t_cylinder *cy, t_plane *cy_cap, t_vec3 h);
+static bool	is_solution_in_cy(const t_cylinder *cy,
+				double t, const t_ray *ray);
 
 bool	cy_get_intersection(const t_cylinder *cy, const t_ray *ray,
 			t_point3 *hit_point)
 {
-	t_quad	quad;
-	t_vec3	oc;
-	double	discriminant;
-	double	solution;
+	t_quad		quad;
+	t_vec3		oc;
+	t_plane		cy_cap;
+	double		solution;
+	double		cap_solution;
 
-	oc = vec_sub(ray->origin, cy->center);
-	quad.a = vec_dot(ray->direction, ray->direction)
-		- square(vec_dot(ray->direction, cy->normal));
-	quad.b = 2 * (vec_dot(ray->direction, oc)
-			- vec_dot(ray->direction, cy->normal) * vec_dot(oc, cy->normal));
-	quad.c = vec_dot(oc, oc)
-		- square(vec_dot(oc, cy->normal)) - square(cy->radius);
-	if (!solve_quadratic(quad, &discriminant))
-		return (false);
-	if (!is_solution_in_cy(cy, t1, ray) && !is_solution_in_cy(cy, t2, ray))
-		return (false);
-	if (!set_closest_solution(quad.t1, quad.t2, &solution))
+	solution = -1.0;
+	cy_set_quadratic_values(cy, ray, &oc, &quad);
+	if (solve_quadratic(&quad, &quad.discriminant))
+		are_solutions_in_cy(cy, ray, &quad, &solution);
+	cy_set_cap_plane(cy, &cy_cap, vec_scale(cy->normal, cy->height / 2.0)); // upper cy cap
+	if (is_solution_in_cap(cy, ray, &cy_cap, &cap_solution)
+		&& (solution < 0.0 || cap_solution < solution))
+		solution = cap_solution;
+	cy_set_cap_plane(cy, &cy_cap, vec_scale(cy->normal, -cy->height / 2.0)); // lower cy cap
+	if (is_solution_in_cap(cy, ray, &cy_cap, &cap_solution)
+		&& (solution < 0.0 || cap_solution < solution))
+		solution = cap_solution;
+	if (solution < 0.0)
 		return (false);
 	*hit_point = ray_at(ray, solution);
 	return (true);
 }
 
-static bool	is_solution_in_cy(const t_cylinder *cy, double t, t_ray *ray)
+static bool	are_solutions_in_cy(const t_cylinder *cy, const t_ray *ray,
+				t_quad *quad, double *solution)
 {
-	t_point3	ray_at_t;
-	t_vec3		ray_minus_center;
-	double		distance_from_center;
-	t_plane		lower_cap;
-	t_plane		upper_cap;
-
-	cy_set_cap_plane(cy, &lower_cy_pl, &upper_cy_pl);
-	ray_at_t = ray_at(ray, t);
-	ray_minus_center = vec_sub(ray_at_t, cy->center);
-	distance_from_center = vec_dot(ray_minus_center, cy->normal);
-	if (fabs(distance_from_center) <= (cy->height) / 2)
-	{
-		if (fabs(distance_from_center) == (cy->height) / 2)
-		{
-			if (!pl_get_intersection(&lower_cap, ray, ray_at_t)
-					&& !pl_get_intersection(&upper_cap, ray, ray_at_t))
-					return (false)
-		}
-		return (true);
-	}
-	return (false);
+	if (!is_solution_in_cy(cy, quad->t1, ray))
+		quad->t1 = -1.0;
+	if (!is_solution_in_cy(cy, quad->t2, ray))
+		quad->t2 = -1.0;
+	return (set_closest_solution(quad->t1, quad->t2, solution));
 }
 
-static void	cy_set_cap_plane(
-				t_cylinder *cy,
-				t_plane *lower_pl,
-				t_plane *upper_pl)
+static void	cy_set_cap_plane(const t_cylinder *cy, t_plane *cy_cap, t_vec3 h)
 {
-	lower_pl->center =
-		vec_sub((t_vec3)cy->center, vec_scalar(cy->normal, cy->height / 2));
-	upper_pl->center =
-		vec_add((t_vec3)cy->center, vec_scalar(cy->normal, cy->height / 2));
-	lower_pl->normal = cy->normal;
-	upper_pl->normal = cy->normal;
-	lower_pl->rgb = cy->rgb;
-	upper_pl->rgb = cy->rgb;
+	cy_cap->center =
+		vec_add((t_vec3)cy->center, h);
+	cy_cap->normal = cy->normal;
+	cy_cap->rgb = cy->rgb;
+}
+
+static bool	is_solution_in_cap(const t_cylinder *cy, const t_ray *ray,
+				const t_plane *cy_cap, double *solution)
+{
+	t_point3	hit;
+	t_vec3		diff;
+	double		t;
+
+	if (!pl_get_intersection(cy_cap, ray, &hit))
+		return (false);
+	diff = vec_sub(hit, cy_cap->center);
+	if (vec_dot(diff, diff) > square(cy->radius))
+		return (false);
+	t = point_distance(ray->origin, hit);
+	if (t <= EPSILON)
+		return (false);
+	*solution = t;
+	return (true);
+}
+
+static bool	is_solution_in_cy(const t_cylinder *cy,
+				double t, const t_ray *ray)
+{
+	t_point3	p;
+	t_vec3		pc;
+	double		d;
+
+	if (t < 0.0)
+		return (false);
+	p = ray_at(ray, t);
+	pc = vec_sub(p, cy->center);
+	d = vec_dot(pc, cy->normal);
+	return (fabs(d) <= cy->height / 2.0);
 }

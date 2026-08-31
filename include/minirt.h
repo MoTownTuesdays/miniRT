@@ -81,7 +81,7 @@ typedef struct s_cylinder
 }	t_cylinder;
 
 // returns true if there is an intersection between ray and cy, stores the
-// coords of the intersection in hit_point
+// point of the intersection in hit_point
 bool				cy_get_intersection(const t_cylinder *cy, const t_ray *ray,
 						t_point3 *hit_point);
 
@@ -94,7 +94,7 @@ typedef struct s_plane
 }	t_plane;
 
 // returns true if there is an intersection between ray and pl, stores the
-// coords of the intersection in hit_point
+// point of the intersection in hit_point
 bool				pl_get_intersection(const t_plane *pl, const t_ray *ray,
 						t_point3 *hit_point);
 
