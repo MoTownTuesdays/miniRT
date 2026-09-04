@@ -77,7 +77,11 @@ Optional: brief description/example of the .rt format and identifiers
 Classic references related to the topic: documentation, articles, tutorials, etc.
 -->
 
--
+--[Computer Graphics from scratch, Chapter ] <https://www.gabrielgambetta.com/computer-graphics-from-scratch/02-basic-raytracing.html>
+
+-- [] <>
+
+
 
 ### AI Usage
 

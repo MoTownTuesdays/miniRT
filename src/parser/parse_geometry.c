@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parse_geometry.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: pbindl <pbindl@student.42berlin.de>        +#+  +:+       +#+        */
+/*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/07 19:20:13 by pbindl            #+#    #+#             */
-/*   Updated: 2026/08/07 19:20:39 by pbindl           ###   ########.fr       */
+/*   Updated: 2026/09/04 14:42:12 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,14 +26,14 @@ bool	parse_plane(char *s, t_plane ***planes)
 		return (false);
 	ft_memcpy(nplanes, *planes, size * sizeof(t_plane *));
 	free(*planes);
-	*planes = nplanes;
+	*planes = nplanes;	
 	nplanes[size] = malloc(sizeof(t_plane));
 	pl = nplanes[size];
 	if (!pl)
 		return (false);
-	if (!parse_coords(&s, &pl->point, 0, 0))
+	if (!parse_coords(&s, &pl->center, 0, 0))
 		return (false);
-	if (!parse_coords(&s, &pl->normal_vec, -1.0, 1.0))
+	if (!parse_coords(&s, &pl->normal, -1.0, 1.0))
 		return (false);
 	pl->rgb = parse_color(s);
 	return (pl->rgb >= 0);
