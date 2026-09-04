@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/07 19:07:46 by pbindl            #+#    #+#             */
-/*   Updated: 2026/09/04 14:41:22 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/09/04 14:49:44 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -190,7 +190,7 @@ inline int	encode_rgb(uint8_t red, uint8_t green, uint8_t blue);
 inline double	degree_to_radian(double degree);
 void			init_camera(t_camera *camera);
 void			init_viewport(t_viewport *viewport, t_camera *camera);
-t_point3		get_pixel_point(t_camera *camera, t_viewport viewport, int x, int y);
+t_point3		get_pixel_point(t_camera *camera, t_viewport *vp, int x, int y);
 void			test_rays(t_camera *cam, t_viewport *vp, int x, int y);
 
 

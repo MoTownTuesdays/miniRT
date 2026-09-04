@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/19 18:01:01 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/08/25 16:35:06 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/09/04 14:50:20 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,16 +45,16 @@ void	init_viewport(t_viewport *viewport, t_camera *camera)
 		+ camera->up * (viewport->height / 2)
 }
 
-t_point3	get_pixel_point(t_camera *camera, t_viewport viewport, int x, int y)
+t_point3	get_pixel_point(t_camera *camera, t_viewport *vp, int x, int y)
 {
 	t_point3	point;
 	double		x_offset;
 	double		y_offset;
 
-	x_offset = (x + 0.5) * viewport->pixel_width;
+	x_offset = (x + 0.5) * vp->pxl_width;
 	// this 0.5 so we tray to pass the ray through the center of the pixel
-	y_offset = (y + 0.5) * viewport->pixel_height;
-	point = viewport->top_left;
+	y_offset = (y + 0.5) * vp->pxl_height;
+	point = vp->top_left;
 	point = vec_add(point, vec_scale(camera->right, x_offset));
 	point = vec_add(point, vec_scale(camera->up, -y_offset));
 	return (point);

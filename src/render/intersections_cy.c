@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/28 12:59:54 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/08/31 16:06:59 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/09/04 14:47:31 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,7 +38,7 @@ bool	cy_get_intersection(const t_cylinder *cy, const t_ray *ray,
 	if (is_solution_in_cap(cy, ray, &cy_cap, &cap_solution)
 		&& (solution < 0.0 || cap_solution < solution))
 		solution = cap_solution;
-	cy_set_cap_plane(cy, &cy_cap, vec_scale(cy->normal, -cy->height / 2.0)); // lower cy cap
+	cy_set_cap_plane(cy, &cy_cap, vec_scale(cy->normal, -(cy->height / 2.0))); // lower cy cap
 	if (is_solution_in_cap(cy, ray, &cy_cap, &cap_solution)
 		&& (solution < 0.0 || cap_solution < solution))
 		solution = cap_solution;
@@ -60,8 +60,7 @@ static bool	are_solutions_in_cy(const t_cylinder *cy, const t_ray *ray,
 
 static void	cy_set_cap_plane(const t_cylinder *cy, t_plane *cy_cap, t_vec3 h)
 {
-	cy_cap->center =
-		vec_add((t_vec3)cy->center, h);
+	cy_cap->center = vec_add((t_vec3)cy->center, h);
 	cy_cap->normal = cy->normal;
 	cy_cap->rgb = cy->rgb;
 }
