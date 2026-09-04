@@ -13,8 +13,7 @@
 #ifndef MINIRT_H
 # define MINIRT_H
 
-# include "../get_next_line/get_next_line.h"
-# include "../libft/libft.h"
+# include "../../libft/libft.h"
 # include <errno.h>
 # include <stdbool.h>
 # include <stdlib.h>
