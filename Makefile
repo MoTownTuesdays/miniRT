@@ -35,7 +35,7 @@ $(BUILD_DIR):
 $(BUILD_DIR)/%.o: %.c | $(BUILD_DIR)
 	@$(CC) $(CFLAGS) -c $^ -o $@
 
-$(NAME): $(OBJ) $(LIBFT_A)
+$(NAME): $(OBJ) $(LIBFT_A) $(LIBMLX_A)
 	@$(CC) $(CFLAGS) $(OBJ) $(LIBFT_A) $(LIBMLX_A) -o $(NAME)
 
 clean:
