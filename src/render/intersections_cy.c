@@ -10,18 +10,18 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "minirt.h"
+#include "../../include/minirt.h"
 #include "render.h"
 
-static bool	are_solutions_in_cy(const t_cylinder *cy, const t_ray *ray,
-				const t_quad *quad,double *solution);
-static bool	is_solution_in_cap(const t_cylinder *cy, const t_ray *ray,
+static bool	are_solutions_in_cy(const t_cylinder *cy, t_ray *ray,
+				t_quad *quad, double *solution);
+static bool	is_solution_in_cap(const t_cylinder *cy, t_ray *ray,
 				const t_plane *cy_cap, double *solution);
 static void	cy_set_cap_plane( const t_cylinder *cy, t_plane *cy_cap, t_vec3 h);
 static bool	is_solution_in_cy(const t_cylinder *cy,
-				double t, const t_ray *ray);
+				double t, t_ray *ray);
 
-bool	cy_get_intersection(const t_cylinder *cy, const t_ray *ray,
+bool	cy_get_intersection(const t_cylinder *cy, t_ray *ray,
 			t_point3 *hit_point)
 {
 	t_quad		quad;
@@ -32,13 +32,13 @@ bool	cy_get_intersection(const t_cylinder *cy, const t_ray *ray,
 
 	solution = -1.0;
 	cy_set_quadratic_values(cy, ray, &oc, &quad);
-	if (solve_quadratic(&quad, &quad.discriminant))
+	if (solve_quadratic(&quad))
 		are_solutions_in_cy(cy, ray, &quad, &solution);
-	cy_set_cap_plane(cy, &cy_cap, vec_scale(cy->normal, cy->height / 2.0)); // upper cy cap
+	cy_set_cap_plane(cy, &cy_cap, vec_scalar(cy->normal, cy->height / 2.0)); // upper cy cap
 	if (is_solution_in_cap(cy, ray, &cy_cap, &cap_solution)
 		&& (solution < 0.0 || cap_solution < solution))
 		solution = cap_solution;
-	cy_set_cap_plane(cy, &cy_cap, vec_scale(cy->normal, -(cy->height / 2.0))); // lower cy cap
+	cy_set_cap_plane(cy, &cy_cap, vec_scalar(cy->normal, -(cy->height / 2.0))); // lower cy cap
 	if (is_solution_in_cap(cy, ray, &cy_cap, &cap_solution)
 		&& (solution < 0.0 || cap_solution < solution))
 		solution = cap_solution;
@@ -48,7 +48,7 @@ bool	cy_get_intersection(const t_cylinder *cy, const t_ray *ray,
 	return (true);
 }
 
-static bool	are_solutions_in_cy(const t_cylinder *cy, const t_ray *ray,
+static bool	are_solutions_in_cy(const t_cylinder *cy, t_ray *ray,
 				t_quad *quad, double *solution)
 {
 	if (!is_solution_in_cy(cy, quad->t1, ray))
@@ -65,7 +65,7 @@ static void	cy_set_cap_plane(const t_cylinder *cy, t_plane *cy_cap, t_vec3 h)
 	cy_cap->rgb = cy->rgb;
 }
 
-static bool	is_solution_in_cap(const t_cylinder *cy, const t_ray *ray,
+static bool	is_solution_in_cap(const t_cylinder *cy, t_ray *ray,
 				const t_plane *cy_cap, double *solution)
 {
 	t_point3	hit;
@@ -77,7 +77,7 @@ static bool	is_solution_in_cap(const t_cylinder *cy, const t_ray *ray,
 	diff = vec_sub(hit, cy_cap->center);
 	if (vec_dot(diff, diff) > square(cy->radius))
 		return (false);
-	t = point_distance(ray->origin, hit);
+	t = distance(&ray->origin, &hit);
 	if (t <= EPSILON)
 		return (false);
 	*solution = t;
@@ -85,7 +85,7 @@ static bool	is_solution_in_cap(const t_cylinder *cy, const t_ray *ray,
 }
 
 static bool	is_solution_in_cy(const t_cylinder *cy,
-				double t, const t_ray *ray)
+				double t, t_ray *ray)
 {
 	t_point3	p;
 	t_vec3		pc;

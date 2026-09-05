@@ -1,5 +1,5 @@
-VPATH += $(SRC_DIR)/math
+VPATH += $(SRC_DIR)/utils
 
 SRC += \
-	free_scene.c \
+	scene.c \
 	utils.c

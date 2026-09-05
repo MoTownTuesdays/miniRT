@@ -10,37 +10,11 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "minirt.h"
+#include "../../include/minirt.h"
 
 static void	print_vec(t_vec3 v);
 static void	print_point(t_point3 p);
 
-
-void	test_rays(t_camera *cam, t_viewport *vp, int x, int y)
-{
-	t_point3	pixel;
-	t_ray		ray;
-
-	pixel = get_pixel_point(viewport, camera, 0, 0);
-	ray = make_ray(camera, pixel);
-	printf("TOP LEFT\n");
-	print_point(pixel);
-	print_vec(ray.direction);
-
-	pixel = get_pixel_point(viewport, camera,
-			width / 2, height / 2);
-	ray = make_ray(camera, pixel);
-	printf("CENTER\n");
-	print_point(pixel);
-	print_vec(ray.direction);
-
-	pixel = get_pixel_point(viewport, camera,
-			width - 1, height - 1);
-	ray = make_ray(camera, pixel);
-	printf("BOTTOM RIGHT\n");
-	print_point(pixel);
-	print_vec(ray.direction);
-}
 
 static void	print_point(t_point3 p)
 {

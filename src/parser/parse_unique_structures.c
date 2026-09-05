@@ -38,7 +38,7 @@ bool	parse_camera(char *s, t_camera *camera)
 		return (false);
 	if (!parse_coords(&s, &camera->viewpoint, 0, 0))
 		return (false);
-	if (!parse_coords(&s, &camera->orientation_vector, 0.0, 1.0))
+	if (!parse_coords(&s, &camera->orientation, 0.0, 1.0))
 		return (false);
 	errno = 0;
 	camera->fov = atoi_range(&s, 0, 180);

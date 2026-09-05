@@ -41,6 +41,7 @@ bool	parse_sphere(char *s, t_sphere ***spheres);
 bool	check_duplicate(char *identifier);
 char	*get_identifier(char **s);
 
+void	drain_gnl(int fd);
+
 bool	parse_by_identifier(char *s, t_scene *scene);
-t_scene	*parse_rt_file(int fd);
 #endif

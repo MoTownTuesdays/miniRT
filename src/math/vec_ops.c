@@ -10,29 +10,29 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "minirt.h"
+#include "../../include/minirt.h"
 
-double	vec_magnitude(t_vec3 vec)
+inline double	vec_magnitude(t_vec3 vec)
 {
 	return (sqrt(pow(vec.x, 2) + pow(vec.y, 2) + pow(vec.z, 2)));
 }
 
-double	vec_dot(t_vec3 v1, t_vec3 v2)
+inline double	vec_dot(t_vec3 v1, t_vec3 v2)
 {
 	return ((v1.x * v2.x) + (v1.y * v2.y) + (v1.z * v2.z));
 }
 
-t_vec3	vec_add(t_vec3 dst, t_vec3 src)
+inline t_vec3	vec_add(t_vec3 dst, t_vec3 src)
 {
 	return ((t_vec3){dst.x += src.x, dst.y += src.y, dst.z += src.z});
 }
 
-t_vec3	vec_scalar(t_vec3 dst, double mult)
+inline t_vec3	vec_scalar(t_vec3 dst, double mult)
 {
 	return ((t_vec3){dst.x *= mult, dst.y *= mult, dst.z *= mult});
 }
 
-t_vec3	vec_sub(t_vec3 v1, t_vec3 v2)
+inline t_vec3	vec_sub(t_vec3 v1, t_vec3 v2)
 {
 	return ((t_vec3){v1.x -= v2.x, v1.y -= v2.y, v1.z -= v2.z});
 }

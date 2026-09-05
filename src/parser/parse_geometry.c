@@ -58,7 +58,7 @@ bool	parse_cylinder(char *s, t_cylinder ***cylinders)
 	cy = ncylinders[size];
 	if (!cy || !parse_coords(&s, &cy->center, 0, 0))
 		return (false);
-	if (!parse_coords(&s, &cy->axis, -1.0, 1.0))
+	if (!parse_coords(&s, &cy->normal, -1.0, 1.0))
 		return (false);
 	errno = 0;
 	cy->radius = atof_range(&s, 0, FLT_MAX) / 2;

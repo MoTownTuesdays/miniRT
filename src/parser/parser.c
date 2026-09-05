@@ -12,10 +12,6 @@
 
 #include "parser.h"
 
-static bool	parse_by_identifier(char *s, t_scene *scene);
-static bool	check_duplicate(char *identifier);
-static char	*get_identifier(char **s);
-
 bool	parse_rt_file(int fd, t_scene *sc)
 {
 	char	*line;
@@ -59,7 +55,7 @@ bool	parse_by_identifier(char *s, t_scene *scene)
 		return (!skip_spaces(&s));
 }
 
-static bool	check_duplicate(char *identifier)
+bool	check_duplicate(char *identifier)
 {
 	static bool	camera = false;
 	static bool	ambient_light = false;
@@ -75,7 +71,7 @@ static bool	check_duplicate(char *identifier)
 	return (duplicate);
 }
 
-static char	*get_identifier(char **s)
+char	*get_identifier(char **s)
 {
 	char	*start;
 

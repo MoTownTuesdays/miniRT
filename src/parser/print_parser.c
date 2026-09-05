@@ -38,12 +38,12 @@ void	print_scene(const t_scene *scene)
 	print_rgb(scene->ambient_light.rgb);
 	printf("\n\n");
 	printf("Camera\n");
-	printf("  FOV: %d\n", scene->camera.fov);
+	printf("  FOV: %f\n", scene->camera.fov);
 	printf("  Viewpoint: ");
 	print_vec3(&scene->camera.viewpoint);
 	printf("\n");
 	printf("  Orientation: ");
-	print_vec3(&scene->camera.orientation_vector);
+	print_vec3(&scene->camera.orientation);
 	printf("\n\n");
 	printf("Light\n");
 	printf("  Brightness: %.3f\n", scene->light.brightness);
@@ -81,7 +81,7 @@ void	print_scene(const t_scene *scene)
 			print_vec3(&scene->cylinders[i]->center);
 			printf("\n");
 			printf("    Axis: ");
-			print_vec3(&scene->cylinders[i]->axis);
+			print_vec3(&scene->cylinders[i]->normal);
 			printf("\n");
 			printf("    Radius: %.3f\n", scene->cylinders[i]->radius);
 			printf("    Height: %.3f\n", scene->cylinders[i]->height);

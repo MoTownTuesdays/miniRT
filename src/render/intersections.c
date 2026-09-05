@@ -10,10 +10,10 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "minirt.h"
+#include "../../include/minirt.h"
 #include "render.h"
 
-bool	sp_get_intersection(const t_sphere *sp, const t_ray *ray,
+bool	sp_get_intersection(const t_sphere *sp, t_ray *ray,
 			t_point3 *hit_point)
 {
 	t_quad	quad;
@@ -24,7 +24,7 @@ bool	sp_get_intersection(const t_sphere *sp, const t_ray *ray,
 	quad.a = vec_dot(ray->direction, ray->direction);
 	quad.b = 2.0 * vec_dot(ray->direction, oc);
 	quad.c = vec_dot(oc, oc) - square(sp->radius);
-	if (!solve_quadratic(quad))
+	if (!solve_quadratic(&quad))
 		return (false);
 	if (!set_closest_solution(quad.t1, quad.t2, &solution))
 		return (false);
@@ -32,7 +32,7 @@ bool	sp_get_intersection(const t_sphere *sp, const t_ray *ray,
 	return (true);
 }
 
-bool	pl_get_intersection(const t_plane *pl, const t_ray *ray,
+bool	pl_get_intersection(const t_plane *pl, t_ray *ray,
 			t_point3 *hit_point)
 {
 	double	denom;

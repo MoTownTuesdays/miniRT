@@ -10,7 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "minirt.h"
+#include "../../include/minirt.h"
 
 t_vec3	vec_cross(t_vec3 v1, t_vec3 v2)
 {
@@ -35,21 +35,3 @@ t_vec3	vec_normalize(t_vec3 src)
 	return (src);
 }
 
-bool	is_parallel_cross(t_vec3 v1, t_vec3 v2)
-{
-	t_vec3	cross;
-	double	v1_sq;
-	double	v2_sq;
-	double	cross_sq;
-
-	cross = vec_cross(v1, v2);
-	v1_sq = pow(v1.x, 2) + pow(v1.y, 2) + pow(v1.z, 2);
-	v2_sq = pow(v2.x, 2) + pow(v2.y, 2) + pow(v2.z, 2);
-	cross_sq = pow(cross.x, 2) + pow(cross.y, 2) + pow(cross.z, 2);
-	return (cross_sq < EPSILON * v1_sq * v2_sq);
-}
-
-bool	is_parallel_dot(t_vec3 v1, t_vec3 v2)
-{
-	return (fabs(vec_dot(v1, v2)) > 1 - EPSILON);
-}

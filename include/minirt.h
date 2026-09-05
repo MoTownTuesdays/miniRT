@@ -1,8 +1,20 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   minirt.h                                           :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/08/07 19:07:46 by pbindl            #+#    #+#             */
+/*   Updated: 2026/09/04 14:49:44 by mhamedin         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #ifndef MINIRT_H
 #define MINIRT_H
 
-#include "libft/libft.h"
-#include "minilibx-linux/mlx.h"
+#include "../libft/libft.h"
+#include "../minilibx-linux/mlx.h"
 #include <errno.h>
 #include <math.h>
 #include <stdbool.h>
@@ -10,47 +22,42 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-#define KEY_ESC 65307
-
-// value where R = 1, G = 1, B = 1
-#define COLOR_ONE 65793
-#define WHITE 0xFFFFFF
-#define BLACK 0
-
-// mlx window Width
 #define WIN_WIDTH 1920
-// mlx window height
 #define WIN_HEIGHT 1080
+#define KEY_ESC 65307
 
 // VECTOR
 typedef struct s_vec3 {
-      double y;
-      double x;
-      double z;
+      float x;
+      float y;
+      float z;
 } t_vec3;
 
 // use for when it's point and not a vector
 typedef t_vec3 t_point3;
 
+double square(double xo);
 // add src to dst
-inline t_vec3 vec_add(t_vec3 dst, t_vec3 src);
+t_vec3 vec_add(t_vec3 dst, t_vec3 src);
 // subtract v1 from v2
-inline t_vec3 vec_subtract(t_vec3 v1, t_vec3 v2);
+t_vec3 vec_sub(t_vec3 v1, t_vec3 v2);
 // scalar product of dst and f
-inline t_vec3 vec_scalar(t_vec3 dst, double mult);
+t_vec3 vec_scalar(t_vec3 dst, double mult);
 // cross product of v1 and v2
 t_vec3 vec_cross(t_vec3 v1, t_vec3 v2);
 // magnitude of the vector v
-inline double vec_magnitude(t_vec3 vec);
+double vec_magnitude(t_vec3 vec);
 // dot product of two vectors
-inline double vec_dot(t_vec3 v1, t_vec3 v2);
+double vec_dot(t_vec3 v1, t_vec3 v2);
 // normlizing a vector
 t_vec3 vec_normalize(t_vec3 src);
+
+double distance(t_vec3 *a, t_vec3 *b);
 
 // not sure if it'll be needed
 bool is_parallel_cross(t_vec3 v1, t_vec3 v2);
 
-inline bool is_parallel_dot(t_vec3 v1, t_vec3 v2);
+bool is_parallel_dot(t_vec3 v1, t_vec3 v2);
 
 // RAY
 typedef struct s_ray {
@@ -59,7 +66,7 @@ typedef struct s_ray {
 } t_ray;
 
 // returns point on r that is d units in front of r's origin.
-inline t_point3 ray_at(t_ray *r, double d);
+t_point3 ray_at(t_ray *r, double d);
 
 // SPHERE
 typedef struct s_sphere {
@@ -70,34 +77,31 @@ typedef struct s_sphere {
 
 // returns true if there is an intersection between ray and sp, stores the
 // point of the intersection in hit_point
-bool sp_get_intersection(const t_sphere *sp, const t_ray *ray,
-                         t_point3 *hit_point);
+bool sp_get_intersection(const t_sphere *sp, t_ray *ray, t_point3 *hit_point);
 
 // CYLINDER
 typedef struct s_cylinder {
       t_point3 center;
-      t_vec3 axis;
+      t_vec3 normal;
       double radius;
       double height;
       int rgb;
 } t_cylinder;
 
 // returns true if there is an intersection between ray and cy, stores the
-// coords of the intersection in hit_point
-bool cy_get_intersection(const t_cylinder *cy, const t_ray *ray,
-                         t_point3 *hit_point);
+// point of the intersection in hit_point
+bool cy_get_intersection(const t_cylinder *cy, t_ray *ray, t_point3 *hit_point);
 
 // PLANE
 typedef struct s_plane {
-      t_point3 point;
-      t_vec3 normal_vec;
+      t_point3 center;
+      t_vec3 normal;
       int rgb;
 } t_plane;
 
 // returns true if there is an intersection between ray and pl, stores the
-// coords of the intersection in hit_point
-bool pl_get_intersection(const t_plane *pl, const t_ray *ray,
-                         t_point3 *hit_point);
+// point of the intersection in hit_point
+bool pl_get_intersection(const t_plane *pl, t_ray *ray, t_point3 *hit_point);
 
 typedef struct s_light {
       t_point3 center;
@@ -159,17 +163,19 @@ typedef struct s_mlx_data {
 
 // to init the mlx_win
 bool init_mlx_win(t_mlx *data);
+void put_pixel(t_img *img, int x, int y, int color);
 
 // This simply encodes red, green, and blue values into returned integer.
-inline int encode_rgb(uint8_t red, uint8_t green, uint8_t blue);
+int encode_rgb(uint8_t red, uint8_t green, uint8_t blue);
 t_vec3 decode_rgb(int color);
 
-inline double degree_to_radian(double degree);
+double degree_to_radian(double degree);
 void init_camera(t_camera *camera);
 void init_viewport(t_viewport *viewport, t_camera *camera);
-t_point3 get_pixel_point(t_camera *camera, t_viewport viewport, int x, int y);
+t_point3 get_pixel_point(t_camera *camera, t_viewport *vp, int x, int y);
 void test_rays(t_camera *cam, t_viewport *vp, int x, int y);
 
 t_ray make_ray(t_camera *camera, t_point3 pixel_point);
+int trace_ray(t_scene *sc, t_ray ray, int rgb, int bounces_left);
 
 #endif
