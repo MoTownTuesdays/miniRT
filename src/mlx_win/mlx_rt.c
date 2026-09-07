@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/19 11:50:45 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/09/07 15:54:14 by pbindl           ###   ########.fr       */
+/*   Updated: 2026/09/07 16:23:36 by pbindl           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,8 +33,8 @@ bool	init_mlx_win(t_mlx *data)
 
 void	put_pixel(t_img *img, int x, int y, int color)
 {
-	(void)img;
-	(void)x;
-	(void)y;
-	(void)color;
+	char	*dst;
+
+	dst = img->addr + (y * img->line_len + x * (img->bpp / 8));
+	*(unsigned int *)dst = color;
 }

@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/19 12:34:57 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/09/07 16:18:21 by pbindl           ###   ########.fr       */
+/*   Updated: 2026/09/07 16:23:57 by pbindl           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,7 +32,7 @@ void	run_algo(t_scene *sc, t_img *img, t_viewport *vp)
 		{
 			initial_ray = make_ray(&sc->camera, get_pixel_point(&sc->camera, vp,
 						u, v));
-			pixel_color = trace_ray(sc, initial_ray, 0xFFFFFF, MAX_BOUNCES);
+			pixel_color = trace_ray(sc, initial_ray, WHITE, MAX_BOUNCES);
 			put_pixel(img, u, v, pixel_color);
 			v++;
 		}
@@ -61,6 +61,7 @@ int	main(int argc, char **argv)
 	init_camera(&sc.camera);
 	init_viewport(&vp, &sc.camera);
 	init_mlx_win(&mlx);
+	print_scene(&sc);
 	run_algo(&sc, &mlx.img, &vp);
 	scene_free(&sc);
 	mlx_put_image_to_window(mlx.mlx_ptr, mlx.win_ptr, mlx.img.ptr, 0, 0);
