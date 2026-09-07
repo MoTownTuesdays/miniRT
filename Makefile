@@ -1,7 +1,8 @@
 NAME = miniRT
 
 CC = cc
-CFLAGS = -Wall -Werror -Wextra -lm -lXext -lX11 -O0 -g
+CFLAGS = -Wall -Werror -Wextra -g
+LIBFLAGS = -lm -lXext -lX11
 
 SRC_DIR = src
 
@@ -36,7 +37,7 @@ $(BUILD_DIR)/%.o: %.c | $(BUILD_DIR)
 	@$(CC) $(CFLAGS) -c $^ -o $@
 
 $(NAME): $(OBJ) $(LIBFT_A) $(LIBMLX_A)
-	@$(CC) $(CFLAGS) $(OBJ) $(LIBFT_A) $(LIBMLX_A) -o $(NAME)
+	@$(CC) $(CFLAGS) $(LIBFLAGS) $(OBJ) $(LIBFT_A) $(LIBMLX_A) -o $(NAME)
 
 clean:
 	@rm -rf $(OBJ)
