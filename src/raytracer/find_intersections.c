@@ -6,7 +6,7 @@
 /*   By: pbindl <pbindl@student.42berlin.de>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/07 15:29:33 by pbindl            #+#    #+#             */
-/*   Updated: 2026/09/07 15:29:33 by pbindl           ###   ########.fr       */
+/*   Updated: 2026/09/07 16:15:43 by pbindl           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,7 +33,7 @@ static void	find_planes(t_ray *ray, t_scene *sc, t_spatial *target,
 	t_spatial	candidate;
 
 	i = 0;
-	while (sc->planes[i])
+	while (sc->planes && sc->planes[i])
 	{
 		candidate.type = PlaneType;
 		candidate.ptr = sc->planes[i];
@@ -50,7 +50,7 @@ static void	find_cylinders(t_ray *ray, t_scene *sc, t_spatial *target,
 	t_spatial	candidate;
 
 	i = 0;
-	while (sc->cylinders[i])
+	while (sc->cylinders && sc->cylinders[i])
 	{
 		candidate.type = CylinderType;
 		candidate.ptr = sc->cylinders[i];
@@ -67,7 +67,7 @@ static void	find_spheres(t_ray *ray, t_scene *sc, t_spatial *target,
 	t_spatial	candidate;
 
 	i = 0;
-	while (sc->spheres[i])
+	while (sc->spheres && sc->spheres[i])
 	{
 		candidate.type = SphereType;
 		candidate.ptr = sc->spheres[i];
