@@ -6,7 +6,7 @@
 /*   By: pbindl <pbindl@student.42berlin.de>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/07 19:09:54 by pbindl            #+#    #+#             */
-/*   Updated: 2026/08/07 20:37:34 by pbindl           ###   ########.fr       */
+/*   Updated: 2026/09/07 15:53:14 by pbindl           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,6 +14,10 @@
 # define PARSER_H
 
 # include "../../include/minirt.h"
+
+// If we are on Norminette 3.3.60 at the time of eval, the #include below should
+// no longer be marked as an error
+// See https://github.com/42school/norminette/issues/559 for details
 # include <float.h>
 
 # define AMBIENT_LIGHTING "A"

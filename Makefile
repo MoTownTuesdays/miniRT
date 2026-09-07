@@ -41,6 +41,8 @@ $(NAME): $(OBJ) $(LIBFT_A) $(LIBMLX_A)
 
 clean:
 	@rm -rf $(OBJ)
+	@make clean -C minilibx-linux
+	@make fclean -C libft
 
 fclean: clean
 	@rm -rf $(NAME)

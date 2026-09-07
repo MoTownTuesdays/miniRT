@@ -1,4 +1,6 @@
 VPATH += $(SRC_DIR)/raytracer
 
 SRC += \
-	 raytracer.c
+	find_intersections.c \
+	raytracer.c \
+	raytracer_utils.c

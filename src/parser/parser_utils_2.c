@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/19 12:30:47 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/08/19 12:40:05 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/09/07 15:35:44 by pbindl           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,6 +23,7 @@ void	drain_gnl(int fd)
 		line = get_next_line(fd);
 	}
 }
+
 bool	ft_isspace(char c)
 {
 	return (c == 32 || (c >= 8 && c <= 11));

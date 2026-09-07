@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/07 19:20:13 by pbindl            #+#    #+#             */
-/*   Updated: 2026/09/04 14:42:12 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/09/07 15:35:24 by pbindl           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,7 +26,7 @@ bool	parse_plane(char *s, t_plane ***planes)
 		return (false);
 	ft_memcpy(nplanes, *planes, size * sizeof(t_plane *));
 	free(*planes);
-	*planes = nplanes;	
+	*planes = nplanes;
 	nplanes[size] = malloc(sizeof(t_plane));
 	pl = nplanes[size];
 	if (!pl)

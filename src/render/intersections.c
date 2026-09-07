@@ -6,19 +6,18 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/25 16:16:41 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/08/31 16:15:04 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/09/07 14:54:21 by pbindl           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../include/minirt.h"
 #include "render.h"
 
-bool	sp_get_intersection(const t_sphere *sp, t_ray *ray,
-			t_point3 *hit_point)
+bool	sp_get_intersection(const t_sphere *sp, t_ray *ray, t_point3 *hit_point)
 {
 	t_quad	quad;
-	t_vec3	oc; // Origin to Center
 	double	solution;
+	t_vec3	oc;
 
 	oc = vec_sub(ray->origin, sp->center);
 	quad.a = vec_dot(ray->direction, ray->direction);
@@ -32,8 +31,7 @@ bool	sp_get_intersection(const t_sphere *sp, t_ray *ray,
 	return (true);
 }
 
-bool	pl_get_intersection(const t_plane *pl, t_ray *ray,
-			t_point3 *hit_point)
+bool	pl_get_intersection(const t_plane *pl, t_ray *ray, t_point3 *hit_point)
 {
 	double	denom;
 	double	t;
