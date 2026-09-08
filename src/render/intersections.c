@@ -6,11 +6,10 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/25 16:16:41 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/09/07 14:54:21 by pbindl           ###   ########.fr       */
+/*   Updated: 2026/09/08 16:21:12 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../../include/minirt.h"
 #include "render.h"
 
 bool	sp_get_intersection(const t_sphere *sp, t_ray *ray, t_point3 *hit_point)

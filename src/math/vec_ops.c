@@ -6,11 +6,11 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/19 11:50:24 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/08/28 20:13:18 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/09/08 16:20:04 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../../include/minirt.h"
+#include "minirt.h"
 
 inline double	vec_magnitude(t_vec3 vec)
 {

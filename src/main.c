@@ -6,16 +6,16 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/19 12:34:57 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/09/07 16:23:57 by pbindl           ###   ########.fr       */
+/*   Updated: 2026/09/08 20:16:32 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../include/minirt.h"
+#include "minirt.h"
 #include <fcntl.h>
 #include <unistd.h>
 
 #define PARSER_FAILURE_MSG "parser failed\n"
-#define MAX_BOUNCES 5
+#define MAX_BOUNCES 		5
 
 void	run_algo(t_scene *sc, t_img *img, t_viewport *vp)
 {
@@ -25,15 +25,16 @@ void	run_algo(t_scene *sc, t_img *img, t_viewport *vp)
 	t_ray	initial_ray;
 
 	u = 0;
-	while (u < WIN_WIDTH)
+	while (u < (int)WIN_WIDTH)
 	{
 		v = 0;
-		while (v < WIN_HEIGHT)
+		while (v < (int)WIN_HEIGHT)
 		{
 			initial_ray = make_ray(&sc->camera, get_pixel_point(&sc->camera, vp,
-						u, v));
+						u, v)); // make ray function needs rework
 			pixel_color = trace_ray(sc, initial_ray, WHITE, MAX_BOUNCES);
 			put_pixel(img, u, v, pixel_color);
+			test_rays(&sc->camera, vp, (int)WIN_WIDTH,(int)WIN_HEIGHT);
 			v++;
 		}
 		u++;
@@ -60,7 +61,7 @@ int	main(int argc, char **argv)
 	close(fd);
 	init_camera(&sc.camera);
 	init_viewport(&vp, &sc.camera);
-	init_mlx_win(&mlx);
+	init_mlx(&mlx);
 	print_scene(&sc);
 	run_algo(&sc, &mlx.img, &vp);
 	scene_free(&sc);

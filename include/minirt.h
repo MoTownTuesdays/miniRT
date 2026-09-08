@@ -6,28 +6,30 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/07 19:07:46 by pbindl            #+#    #+#             */
-/*   Updated: 2026/09/07 15:10:16 by pbindl           ###   ########.fr       */
+/*   Updated: 2026/09/08 20:01:53 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef MINIRT_H
 # define MINIRT_H
 
-# include "../libft/libft.h"
-# include "../minilibx-linux/mlx.h"
+# include "libft.h"
+# include "mlx.h"
+# include <stdio.h>
 # include <errno.h>
+# include <stdint.h>
+# include <inttypes.h>
 # include <math.h>
 # include <stdbool.h>
-# include <stdint.h> // for uint8_t1
-# include <stdio.h>
 # include <stdlib.h>
 
-# define WIN_WIDTH 1920
-# define WIN_HEIGHT 1080
-# define KEY_ESC 65307
+# define WINDOW_NAME	"MiniRT"
+# define WIN_WIDTH		1920.0
+# define WIN_HEIGHT		1080.0
+# define KEY_ESC 		65307
 
-# define WHITE 0xFFFFFF
-# define BLACK 0
+# define WHITE 			0xFFFFFF
+# define BLACK 			0
 
 // VECTOR
 typedef struct s_vec3
@@ -35,7 +37,7 @@ typedef struct s_vec3
 	float			x;
 	float			y;
 	float			z;
-}					t_vec3;
+}	t_vec3;
 
 // use for when it's point and not a vector
 typedef t_vec3		t_point3;
@@ -68,7 +70,7 @@ typedef struct s_ray
 {
 	t_point3		origin;
 	t_vec3			direction;
-}					t_ray;
+}	t_ray;
 
 // returns point on r that is d units in front of r's origin.
 t_point3			ray_at(t_ray *r, double d);
@@ -79,7 +81,7 @@ typedef struct s_sphere
 	t_point3		center;
 	double			radius;
 	int				rgb;
-}					t_sphere;
+}	t_sphere;
 
 // returns true if there is an intersection between ray and sp, stores the
 // point of the intersection in hit_point
@@ -94,7 +96,7 @@ typedef struct s_cylinder
 	double			radius;
 	double			height;
 	int				rgb;
-}					t_cylinder;
+}	t_cylinder;
 
 // returns true if there is an intersection between ray and cy, stores the
 // point of the intersection in hit_point
@@ -107,7 +109,7 @@ typedef struct s_plane
 	t_point3		center;
 	t_vec3			normal;
 	int				rgb;
-}					t_plane;
+}	t_plane;
 
 // returns true if there is an intersection between ray and pl, stores the
 // point of the intersection in hit_point
@@ -119,34 +121,33 @@ typedef struct s_light
 	t_point3		center;
 	float			brightness;
 	int				rgb;
-}					t_light;
+}	t_light;
 
 typedef struct s_ambient_light
 {
 	double			brightness;
 	int				rgb;
-}					t_ambient_light;
+}	t_ambient_light;
 
 typedef struct s_camera
 {
-	double			fov;
-	t_point3		viewpoint;
-	t_vec3			orientation;
-	t_vec3			forward;
-	t_vec3 right; /* vec pointing horizontally across camera's view */
-	t_vec3 up;    /* camera's actual up direction */
-}					t_camera;
+	double		fov;
+	t_point3	viewpoint;
+	t_vec3		orientation;
+	t_vec3		forward;
+	t_vec3 		right; /* vec pointing horizontally across camera's view */
+	t_vec3 		up;    /* camera's actual up direction */
+}	t_camera;
 
 typedef struct s_viewport
 {
-	t_point3		center;
-	t_vec3 top_left; /* choosen cuz mlx_image coordinates start at (0, 0)
-						top-left */
-	double			width;
-	double			height;
-	double			pxl_width;
-	double			pxl_height;
-}					t_viewport;
+	t_point3	center;
+	t_vec3		top_left; /* choosen cuz mlx_image coordinates start at (0, 0) top-left */
+	double		width;
+	double		height;
+	double		pxl_width;
+	double		pxl_height;
+}	t_viewport;
 
 typedef struct s_scene
 {
@@ -157,7 +158,7 @@ typedef struct s_scene
 	t_ambient_light	ambient_light;
 	t_camera		camera;
 	t_viewport		viewport;
-}					t_scene;
+}	t_scene;
 
 void				scene_free(t_scene *scene);
 bool				parse_rt_file(int fd, t_scene *sc);
@@ -170,17 +171,17 @@ typedef struct s_img
 	int bpp; // bits per pixel
 	int				line_len;
 	int				endian;
-}					t_img;
+}	t_img;
 
 typedef struct s_mlx_data
 {
 	void			*mlx_ptr;
 	void			*win_ptr;
 	t_img			img;
-}					t_mlx;
+}	t_mlx;
 
 // to init the mlx_win
-bool				init_mlx_win(t_mlx *data);
+bool				init_mlx(t_mlx *data);
 void				put_pixel(t_img *img, int x, int y, int color);
 
 // This simply encodes red, green, and blue values into returned integer.

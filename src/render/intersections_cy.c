@@ -6,11 +6,10 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/28 12:59:54 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/09/07 14:54:38 by pbindl           ###   ########.fr       */
+/*   Updated: 2026/09/08 16:21:10 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../../include/minirt.h"
 #include "render.h"
 
 static bool	are_solutions_in_cy(const t_cylinder *cy, t_ray *ray, t_quad *quad,

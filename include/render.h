@@ -3,17 +3,17 @@
 /*                                                        :::      ::::::::   */
 /*   render.h                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: pbindl <pbindl@student.42berlin.de>        +#+  +:+       +#+        */
+/*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/07 14:54:56 by pbindl            #+#    #+#             */
-/*   Updated: 2026/09/07 14:55:27 by pbindl           ###   ########.fr       */
+/*   Updated: 2026/09/08 16:23:02 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef RENDER_H
 # define RENDER_H
 
-# include "../../include/minirt.h"
+#include "minirt.h"
 
 # define VIEWPORT_DISTANCE 1
 # define EPSILON 1e-9

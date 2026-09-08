@@ -6,11 +6,11 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/21 14:24:48 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/09/07 14:51:46 by pbindl           ###   ########.fr       */
+/*   Updated: 2026/09/08 16:17:31 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../../include/minirt.h"
+#include "minirt.h"
 
 int	encode_rgb(uint8_t red, uint8_t green, uint8_t blue)
 {

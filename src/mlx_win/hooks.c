@@ -6,11 +6,11 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/19 11:50:34 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/09/07 15:55:28 by pbindl           ###   ########.fr       */
+/*   Updated: 2026/09/08 16:20:09 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../../include/minirt.h"
+#include "minirt.h"
 
 void	handle_esc(int key_event, t_mlx *data)
 {
@@ -21,8 +21,3 @@ void	handle_esc(int key_event, t_mlx *data)
 		mlx_destroy_display(data->mlx_ptr);
 	}
 }
-
-// to change diameter and\or width of an object we will assign "tab key" for
-// object selection and +/- to change diameter and up/down to change height. we
-// can also have a small section of window to display what are new diameter and
-// height.

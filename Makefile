@@ -1,18 +1,31 @@
-NAME = miniRT
+NAME		= miniRT
 
-CC = cc
-CFLAGS = -Wall -Werror -Wextra -g
-LIBFLAGS = -lm -lXext -lX11
+CC			= cc
+CFLAGS		= -Wall -Wextra -Werror -g
+RM			= rm -rf
+MAKEFLAGS	+= --no-print-directory
 
-SRC_DIR = src
+LIBFLAGS	= -lm -lXext -lX11
 
-BUILD_DIR = build
-LIBFT_A = libft/libft.a
-LIBMLX_A = minilibx-linux/libmlx.a
+MLX_DIR		= minilibx-linux
+MLX_REPO	= https://github.com/42paris/minilibx-linux.git
+MLX			= $(MLX_DIR)/libmlx.a
 
-VPATH = $(SRC_DIR)
+LIBFT_DIR	= libft
+LIBFT		= $(LIBFT_DIR)/libft.a
 
-SRC = main.c
+SRC_DIR		= src
+OBJ_DIR		= obj
+INC_DIR		= include
+
+INCLUDES	= -I$(INC_DIR) \
+			  -I$(LIBFT_DIR) \
+			  -I$(MLX_DIR)
+
+VPATH		= $(SRC_DIR)
+
+SRC			= main.c
+
 include $(SRC_DIR)/raytracer/export.mk
 include $(SRC_DIR)/mlx_win/export.mk
 include $(SRC_DIR)/parser/export.mk
@@ -20,31 +33,56 @@ include $(SRC_DIR)/render/export.mk
 include $(SRC_DIR)/utils/export.mk
 include $(SRC_DIR)/math/export.mk
 
-OBJ = $(addprefix $(BUILD_DIR)/,$(SRC:.c=.o))
+OBJ			= $(addprefix $(OBJ_DIR)/,$(SRC:.c=.o))
+
+# Colors
+
+RESET		= \033[0m
+BOLD		= \033[1m
+RED			= \033[31m
+GREEN		= \033[32m
+YELLOW		= \033[33m
+BLUE		= \033[34m
+CYAN		= \033[36m
 
 all: $(NAME)
 
-$(LIBFT_A):
-	@make -C libft
+$(NAME): $(OBJ) $(LIBFT) $(MLX)
+	@$(CC) $(CFLAGS) $(OBJ) $(LIBFT) $(MLX) $(LIBFLAGS) -o $(NAME)
+	@printf "$(GREEN)$(BOLD)[OK]$(RESET) $(CYAN)%s$(RESET) created successfully\n" "$(NAME)"
 
-$(LIBMLX_A):
-	@make -C minilibx-linux
+$(OBJ_DIR)/%.o: %.c
+	@mkdir -p $(OBJ_DIR)
+	@$(CC) $(CFLAGS) $(INCLUDES) -c $< -o $@
+	@printf "$(BLUE)[CC]$(RESET) $(YELLOW)%s$(RESET) has been compiled\n" "$(@F:.o=)"
 
-$(BUILD_DIR):
-	@mkdir -p $@
+$(LIBFT):
+	@printf "$(BLUE)[MAKE]$(RESET) Building libft...\n"
+	@$(MAKE) -C $(LIBFT_DIR)
 
-$(BUILD_DIR)/%.o: %.c | $(BUILD_DIR)
-	@$(CC) $(CFLAGS) -c $^ -o $@
-
-$(NAME): $(OBJ) $(LIBFT_A) $(LIBMLX_A)
-	@$(CC) $(CFLAGS) $(LIBFLAGS) $(OBJ) $(LIBFT_A) $(LIBMLX_A) -o $(NAME)
+$(MLX):
+	@if [ ! -d "$(MLX_DIR)" ]; then \
+		printf "$(BLUE)[GIT]$(RESET) Cloning MiniLibX...\n"; \
+		git clone $(MLX_REPO) $(MLX_DIR); \
+	fi
+	@printf "$(BLUE)[MAKE]$(RESET) Building MiniLibX...\n"
+	@$(MAKE) -C $(MLX_DIR)
 
 clean:
-	@rm -rf $(OBJ)
-	@make clean -C minilibx-linux
-	@make fclean -C libft
+	@$(RM) $(OBJ_DIR)
+	@printf "$(YELLOW)[CLEAN]$(RESET) object directory removed\n"
+	@$(MAKE) -C $(LIBFT_DIR) clean
+	@if [ -d "$(MLX_DIR)" ]; then \
+		$(MAKE) -C $(MLX_DIR) clean; \
+	fi
 
 fclean: clean
-	@rm -rf $(NAME)
+	@$(RM) $(NAME)
+	@printf "$(RED)[FCLEAN]$(RESET) $(NAME) removed\n"
+	@$(MAKE) -C $(LIBFT_DIR) fclean
+	@$(RM) $(MLX_DIR)
+	@printf "$(RED)[FCLEAN]$(RESET) MiniLibX removed\n"
 
 re: fclean all
+
+.PHONY: all clean fclean re

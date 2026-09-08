@@ -3,34 +3,34 @@
 /*                                                        :::      ::::::::   */
 /*   raytracer.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: pbindl <pbindl@student.42berlin.de>        +#+  +:+       +#+        */
+/*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/07 14:56:17 by pbindl            #+#    #+#             */
-/*   Updated: 2026/09/07 15:29:48 by pbindl           ###   ########.fr       */
+/*   Updated: 2026/09/08 17:33:12 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef RAYTRACER_H
 # define RAYTRACER_H
 
-# include "../../include/minirt.h"
+# include "minirt.h"
 
-# define DEFAULT_ALBEDO 1
-# define FLOATING_POINT_TOLERANCE 0.01
+# define DEFAULT_ALBEDO 			1
+# define FLOATING_POINT_TOLERANCE	0.01
 
 typedef enum e_spatial_type
 {
 	SphereType,
 	CylinderType,
 	PlaneType,
-}					t_spatial_type;
+}	t_spatial_type;
 
 typedef struct s_spatial
 {
 	t_spatial_type	type;
 	double			distance;
 	void			*ptr;
-}					t_spatial;
+}	t_spatial;
 
 t_ray				ray_from_camera(t_camera *cam, t_viewport *vp, int u,
 						int v);

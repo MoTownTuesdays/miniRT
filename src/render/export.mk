@@ -5,4 +5,5 @@ SRC += \
 	intersections.c \
 	intersections_cy.c \
 	ray.c \
-	render_utils.c
+	render_utils.c \
+	print_render.c

@@ -6,22 +6,23 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/19 11:50:45 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/09/07 16:23:36 by pbindl           ###   ########.fr       */
+/*   Updated: 2026/09/08 20:00:07 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../../include/minirt.h"
+#include "minirt.h"
 
-bool	init_mlx_win(t_mlx *data)
+bool	init_mlx(t_mlx *data)
 {
 	data->mlx_ptr = mlx_init();
 	if (!data->mlx_ptr)
 		return (false);
-	data->win_ptr = mlx_new_window(data->mlx_ptr, WIN_WIDTH, WIN_HEIGHT,
-			"miniRT");
+	data->win_ptr = mlx_new_window(
+			data->mlx_ptr, (int)WIN_WIDTH, (int)WIN_HEIGHT, WINDOW_NAME);
 	if (!data->win_ptr)
 		return (false);
-	data->img.ptr = mlx_new_image(data->mlx_ptr, WIN_WIDTH, WIN_HEIGHT);
+	data->img.ptr = mlx_new_image(
+			data->mlx_ptr, (int)WIN_WIDTH, (int)WIN_HEIGHT);
 	if (!data->img.ptr)
 		return (false);
 	data->img.addr = mlx_get_data_addr(data->img.ptr, &data->img.bpp,

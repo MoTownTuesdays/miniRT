@@ -6,14 +6,40 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/25 15:58:44 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/09/07 14:54:41 by pbindl           ###   ########.fr       */
+/*   Updated: 2026/09/08 20:11:27 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../../include/minirt.h"
+#include "minirt.h"
 
 static void	print_vec(t_vec3 v);
 static void	print_point(t_point3 p);
+
+void	test_rays(t_camera *cam, t_viewport *vp, int x, int y)
+{
+	t_point3	pixel;
+	t_ray		ray;
+
+	pixel = get_pixel_point (cam, vp,0, 0);
+	ray = make_ray(cam, pixel);
+	printf("TOP LEFT\n");
+	print_point(pixel);
+	print_vec(ray.direction);
+
+	pixel = get_pixel_point(cam, vp,
+			x / 2, y / 2);
+	ray = make_ray(cam, pixel);
+	printf("CENTER\n");
+	print_point(pixel);
+	print_vec(ray.direction);
+
+	pixel = get_pixel_point(cam, vp,
+			x - 1, y - 1);
+	ray = make_ray(cam, pixel);
+	printf("BOTTOM RIGHT\n");
+	print_point(pixel);
+	print_vec(ray.direction);
+}
 
 static void	print_point(t_point3 p)
 {

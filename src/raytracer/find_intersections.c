@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   find_intersections.c                               :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: pbindl <pbindl@student.42berlin.de>        +#+  +:+       +#+        */
+/*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/07 15:29:33 by pbindl            #+#    #+#             */
-/*   Updated: 2026/09/07 16:15:43 by pbindl           ###   ########.fr       */
+/*   Updated: 2026/09/08 17:32:15 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -83,7 +83,7 @@ bool	find_closest_intersection(t_ray ray, t_scene *sc, t_spatial *target,
 	target->ptr = NULL;
 	target->distance = -1;
 	find_planes(&ray, sc, target, intersection);
-	find_cylinders(&ray, sc, target, intersection);
 	find_spheres(&ray, sc, target, intersection);
+	find_cylinders(&ray, sc, target, intersection);
 	return (target->ptr != NULL);
 }

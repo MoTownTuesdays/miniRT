@@ -6,11 +6,11 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/19 17:18:59 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/09/07 14:54:47 by pbindl           ###   ########.fr       */
+/*   Updated: 2026/09/08 16:17:55 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../../include/minirt.h"
+#include "minirt.h"
 
 t_ray	make_ray(t_camera *camera, t_point3 pixel_point)
 {

@@ -6,11 +6,10 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/19 18:01:01 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/09/07 14:54:10 by pbindl           ###   ########.fr       */
+/*   Updated: 2026/09/08 19:58:06 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../../include/minirt.h"
 #include "render.h"
 
 void	init_camera(t_camera *camera)
@@ -31,14 +30,17 @@ void	init_camera(t_camera *camera)
 
 void	init_viewport(t_viewport *viewport, t_camera *camera)
 {
-	viewport->center = (t_point3)vec_add(camera->viewpoint,
+	viewport->center = (t_point3)vec_add(
+			camera->viewpoint,
 			vec_scalar(camera->forward, VIEWPORT_DISTANCE));
-	viewport->width = 2 * VIEWPORT_DISTANCE * tan(degree_to_radian(camera->fov)
-			/ 2);
+	viewport->width = 2 * VIEWPORT_DISTANCE * tan(
+			degree_to_radian(camera->fov) / 2);
 	viewport->height = viewport->width * (WIN_HEIGHT / WIN_WIDTH);
 	viewport->pxl_width = viewport->width / WIN_WIDTH;
 	viewport->pxl_height = viewport->height / WIN_HEIGHT;
-	viewport->top_left = vec_add(vec_sub(viewport->center,
+	viewport->top_left = vec_add(
+			vec_sub(
+				viewport->center,
 				vec_scalar(camera->right, viewport->width / 2)),
 			vec_scalar(camera->up, viewport->height / 2));
 }
