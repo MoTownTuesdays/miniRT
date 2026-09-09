@@ -6,24 +6,24 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/21 14:24:48 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/09/08 16:17:31 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/09/09 18:10:34 by pbindl           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minirt.h"
 
-int	encode_rgb(uint8_t red, uint8_t green, uint8_t blue)
+int	encode_rgb(int red, int green, int blue)
 {
-	return (red >> 16 | green >> 8 | blue);
+	return ((red << 16) | (green << 8) | blue);
 }
 
 t_vec3	decode_rgb(int color)
 {
 	t_vec3	out;
 
-	out.x = (color >> 16) & 0xFF;
-	out.y = (color >> 8) & 0xFF;
-	out.z = color & 0xFF;
+	out.x = (double)((color >> 16) & 0xFF);
+	out.y = (double)((color >> 8) & 0xFF);
+	out.z = (double)(color & 0xFF);
 	return (out);
 }
 

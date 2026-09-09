@@ -6,7 +6,7 @@
 /*   By: pbindl <pbindl@student.42berlin.de>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/07 15:11:27 by pbindl            #+#    #+#             */
-/*   Updated: 2026/09/07 15:12:50 by pbindl           ###   ########.fr       */
+/*   Updated: 2026/09/09 17:36:46 by pbindl           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -82,6 +82,7 @@ t_vec3	get_direct_light(t_scene *sc, t_vec3 surface_normal, t_point3 point)
 	double	attenuation;
 
 	light_color = decode_rgb(sc->light.rgb);
+	light_color = vec_scalar(light_color, 1 / 255.0);
 	light_dir = vec_normalize(vec_sub(sc->light.center, point));
 	d = distance(&sc->light.center, &point);
 	diffuse = fmax(0.0, vec_dot(surface_normal, light_dir));

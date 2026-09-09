@@ -1,7 +1,7 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   utils.c                                            :+:      :+:    :+:   */
+/*   render_utils.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
@@ -46,15 +46,15 @@ bool	solve_quadratic(t_quad *quad)
 }
 
 void	cy_set_quadratic_values(const t_cylinder *cy, const t_ray *ray,
-				t_vec3 *oc, t_quad *quad)
+		t_vec3 *oc, t_quad *quad)
 {
 	*oc = vec_sub(ray->origin, cy->center);
 	quad->a = vec_dot(ray->direction, ray->direction)
 		- square(vec_dot(ray->direction, cy->normal));
-	quad->b = 2.0 * (vec_dot(ray->direction, *oc)
-			- vec_dot(ray->direction, cy->normal) * vec_dot(*oc, cy->normal));
-	quad->c = vec_dot(*oc, *oc)
-		- square(vec_dot(*oc, cy->normal)) - square(cy->radius);
+	quad->b = 2.0 * (vec_dot(ray->direction, *oc) - vec_dot(ray->direction,
+				cy->normal) * vec_dot(*oc, cy->normal));
+	quad->c = vec_dot(*oc, *oc) - square(vec_dot(*oc, cy->normal))
+		- square(cy->radius);
 }
 
 bool	is_parallel_cross(t_vec3 v1, t_vec3 v2)

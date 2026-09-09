@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/19 12:34:57 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/09/08 20:16:32 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/09/09 15:06:02 by pbindl           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,7 @@
 #include <unistd.h>
 
 #define PARSER_FAILURE_MSG "parser failed\n"
-#define MAX_BOUNCES 		5
+#define MAX_BOUNCES 5
 
 void	run_algo(t_scene *sc, t_img *img, t_viewport *vp)
 {
@@ -32,9 +32,8 @@ void	run_algo(t_scene *sc, t_img *img, t_viewport *vp)
 		{
 			initial_ray = make_ray(&sc->camera, get_pixel_point(&sc->camera, vp,
 						u, v)); // make ray function needs rework
-			pixel_color = trace_ray(sc, initial_ray, WHITE, MAX_BOUNCES);
+			pixel_color = trace_ray(sc, initial_ray, WHITE);
 			put_pixel(img, u, v, pixel_color);
-			test_rays(&sc->camera, vp, (int)WIN_WIDTH,(int)WIN_HEIGHT);
 			v++;
 		}
 		u++;
@@ -66,5 +65,6 @@ int	main(int argc, char **argv)
 	run_algo(&sc, &mlx.img, &vp);
 	scene_free(&sc);
 	mlx_put_image_to_window(mlx.mlx_ptr, mlx.win_ptr, mlx.img.ptr, 0, 0);
+	mlx_loop(mlx.mlx_ptr);
 	return (0);
 }
