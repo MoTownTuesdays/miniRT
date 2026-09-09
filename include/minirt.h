@@ -24,8 +24,8 @@
 # include <stdlib.h>
 
 # define WINDOW_NAME "MiniRT"
-# define WIN_WIDTH 960.0
-# define WIN_HEIGHT 720.0
+# define WIN_WIDTH 1920.0
+# define WIN_HEIGHT 1080.0
 # define KEY_ESC 65307
 
 # define WHITE 0xFFFFFF

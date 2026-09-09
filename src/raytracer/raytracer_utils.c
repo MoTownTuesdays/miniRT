@@ -6,7 +6,7 @@
 /*   By: pbindl <pbindl@student.42berlin.de>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/07 15:11:27 by pbindl            #+#    #+#             */
-/*   Updated: 2026/09/09 17:36:46 by pbindl           ###   ########.fr       */
+/*   Updated: 2026/09/09 21:53:40 by pbindl           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,7 +46,7 @@ bool	is_lighted(t_scene *sc, t_point3 point)
 	t_point3	intersection;
 
 	ray.origin = sc->light.center;
-	ray.direction = vec_normalize(point);
+	ray.direction = vec_normalize(vec_sub(point, sc->light.center));
 	if (!find_closest_intersection(ray, sc, &spatial, &intersection))
 		return (true);
 	return (vec_magnitude(point) - vec_magnitude(intersection) <= EPSILON);
