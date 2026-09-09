@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   nutracer.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: pbindl <pbindl@student.42berlin.de>        +#+  +:+       +#+        */
+/*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/09 19:05:04 by pbindl            #+#    #+#             */
-/*   Updated: 2026/09/09 19:19:19 by pbindl           ###   ########.fr       */
+/*   Updated: 2026/09/09 21:43:06 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,7 +25,7 @@ t_vec3	get_color(t_spatial *spatial)
 	if (spatial->type == PlaneType)
 		return (vec_scalar(decode_rgb(((t_plane *)spatial->ptr)->rgb), 1.0
 				/ 255));
-	if (spatial->type == CylinderType)
+	else if (spatial->type == CylinderType)
 		return (vec_scalar(decode_rgb(((t_cylinder *)spatial->ptr)->rgb), 1.0
 				/ 255));
 	else
