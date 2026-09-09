@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/19 12:34:57 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/09/09 22:06:34 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/09/09 22:18:23 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,6 +65,8 @@ int	main(int argc, char **argv)
 	run_algo(&sc, &mlx.img, &vp);
 	scene_free(&sc);
 	mlx_put_image_to_window(mlx.mlx_ptr, mlx.win_ptr, mlx.img.ptr, 0, 0);
+	mlx_key_hook(mlx.win_ptr, handle_key, &mlx);
+	mlx_hook(mlx.win_ptr, 17, 0, handle_close, &mlx);
 	mlx_loop(mlx.mlx_ptr);
 	return (0);
 }

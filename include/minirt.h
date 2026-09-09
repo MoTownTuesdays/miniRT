@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/07 19:07:46 by pbindl            #+#    #+#             */
-/*   Updated: 2026/09/09 20:03:08 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/09/09 22:20:49 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -185,6 +185,8 @@ typedef struct s_mlx_data
 
 // to init the mlx_win
 bool				init_mlx(t_mlx *data);
+int					handle_key(int keycode, void *param);
+int					handle_close(t_mlx *data);
 void				put_pixel(t_img *img, int x, int y, int color);
 
 // This simply encodes red, green, and blue values into returned integer.
@@ -199,7 +201,6 @@ t_point3			get_pixel_point(t_camera *camera, t_viewport *vp, int x,
 void				test_rays(t_camera *cam, t_viewport *vp, int x, int y);
 
 t_ray				make_ray(t_camera *camera, t_point3 pixel_point);
-int					trace_ray(t_scene *sc, t_ray ray, int rgb);
-int					nutracer(t_scene *sc, t_ray ray);
+int					raytracer(t_scene *sc, t_ray ray);
 
 #endif
