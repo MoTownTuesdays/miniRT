@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/21 14:24:48 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/09/09 18:10:34 by pbindl           ###   ########.fr       */
+/*   Updated: 2026/09/09 21:59:10 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,9 +30,4 @@ t_vec3	decode_rgb(int color)
 double	degree_to_radian(double degree)
 {
 	return (degree * M_PI / 180);
-}
-
-double	square(double x)
-{
-	return (x * x);
 }

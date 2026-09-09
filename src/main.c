@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/19 12:34:57 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/09/09 18:52:56 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/09/09 22:06:34 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,7 +32,7 @@ void	run_algo(t_scene *sc, t_img *img, t_viewport *vp)
 		{
 			initial_ray = make_ray(&sc->camera, get_pixel_point(&sc->camera, vp,
 						u, v)); // make ray function needs rework
-			pixel_color = nutracer(sc, initial_ray);
+			pixel_color = raytracer(sc, initial_ray);
 			put_pixel(img, u, v, pixel_color);
 			v++;
 		}

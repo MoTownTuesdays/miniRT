@@ -52,7 +52,7 @@ $(NAME): $(OBJ) $(LIBFT) $(MLX)
 	@printf "$(GREEN)$(BOLD)[OK]$(RESET) $(CYAN)%s$(RESET) created successfully\n" "$(NAME)"
 
 $(OBJ_DIR)/%.o: %.c
-	@mkdir -p $(OBJ_DIR)
+	@mkdir -p $(dir $@)
 	@$(CC) $(CFLAGS) $(INCLUDES) -c $< -o $@
 	@printf "$(BLUE)[CC]$(RESET) $(YELLOW)%s$(RESET) has been compiled\n" "$(@F:.o=)"
 
