@@ -200,5 +200,6 @@ void				test_rays(t_camera *cam, t_viewport *vp, int x, int y);
 
 t_ray				make_ray(t_camera *camera, t_point3 pixel_point);
 int					trace_ray(t_scene *sc, t_ray ray, int rgb);
+int					nutracer(t_scene *sc, t_ray ray);
 
 #endif

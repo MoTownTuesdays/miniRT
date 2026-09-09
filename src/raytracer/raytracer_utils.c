@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   raytracer_utils.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
+/*   By: pbindl <pbindl@student.42berlin.de>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/07 15:11:27 by pbindl            #+#    #+#             */
-/*   Updated: 2026/09/09 20:06:18 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/09/09 17:36:46 by pbindl           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,9 +45,11 @@ bool	is_lighted(t_scene *sc, t_point3 point)
 	t_spatial	spatial;
 	t_point3	intersection;
 
-	ray.origin = point;
-	ray.direction = vec_normalize(vec_sub(sc->light.center, point));
-	return (!find_closest_intersection(ray, sc, &spatial, &intersection));
+	ray.origin = sc->light.center;
+	ray.direction = vec_normalize(point);
+	if (!find_closest_intersection(ray, sc, &spatial, &intersection))
+		return (true);
+	return (vec_magnitude(point) - vec_magnitude(intersection) <= EPSILON);
 }
 
 t_vec3	get_surface_normal(t_spatial *spatial, t_point3 point)
@@ -59,19 +61,18 @@ t_vec3	get_surface_normal(t_spatial *spatial, t_point3 point)
 	if (spatial->type == SphereType)
 		return (vec_normalize(vec_sub(point,
 					((t_sphere *)spatial->ptr)->center)));
-	else if (spatial->type == CylinderType)
+	if (spatial->type == CylinderType)
 	{
 		cy = (t_cylinder *)spatial->ptr;
 		t = vec_dot(vec_sub(point, cy->center), cy->normal);
-		if (fabs(t - cy->height / 2) <= EPSILON)
+		if (fabs(t - cy->height / 2) <= FLOATING_POINT_TOLERANCE)
 			return (cy->normal);
-		if (fabs(t + cy->height / 2) <= EPSILON)
+		if (fabs(t + cy->height / 2) <= FLOATING_POINT_TOLERANCE)
 			return (vec_scalar(cy->normal, -1));
 		axis_point = vec_add(cy->center, vec_scalar(cy->normal, t));
 		return (vec_normalize(vec_sub(point, axis_point)));
 	}
-	else
-		return (((t_plane *)spatial->ptr)->normal);
+	return (((t_plane *)spatial->ptr)->normal);
 }
 
 t_vec3	get_direct_light(t_scene *sc, t_vec3 surface_normal, t_point3 point)

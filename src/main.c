@@ -32,7 +32,7 @@ void	run_algo(t_scene *sc, t_img *img, t_viewport *vp)
 		{
 			initial_ray = make_ray(&sc->camera, get_pixel_point(&sc->camera, vp,
 						u, v)); // make ray function needs rework
-			pixel_color = trace_ray(sc, initial_ray, WHITE);
+			pixel_color = nutracer(sc, initial_ray);
 			put_pixel(img, u, v, pixel_color);
 			v++;
 		}

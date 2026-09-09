@@ -18,7 +18,7 @@ static void	update_closest(t_ray *ray, t_spatial *target,
 	double	d;
 
 	d = distance(&ray->origin, intersection);
-	if (target->ptr == NULL || d < target->distance)
+	if (target->ptr == NULL || d < target->distance || target->distance == -1)
 	{
 		target->distance = d;
 		target->type = candidate->type;
