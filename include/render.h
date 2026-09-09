@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/07 14:54:56 by pbindl            #+#    #+#             */
-/*   Updated: 2026/09/08 16:23:02 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/09/09 20:03:00 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,6 @@
 #include "minirt.h"
 
 # define VIEWPORT_DISTANCE 1
-# define EPSILON 1e-9
 
 typedef struct s_quadratic_solution
 {

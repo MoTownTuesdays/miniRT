@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   raytracer.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: pbindl <pbindl@student.42berlin.de>        +#+  +:+       +#+        */
+/*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/07 14:55:53 by pbindl            #+#    #+#             */
-/*   Updated: 2026/09/09 17:49:26 by pbindl           ###   ########.fr       */
+/*   Updated: 2026/09/09 19:58:33 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@ int	add_surface_color(int rgb, t_spatial *spatial, double intensity)
 
 	if (spatial->type == PlaneType)
 		surface_color = ((t_plane *)spatial->ptr)->rgb;
-	if (spatial->type == CylinderType)
+	else if (spatial->type == CylinderType)
 		surface_color = ((t_cylinder *)spatial->ptr)->rgb;
 	else
 		surface_color = ((t_sphere *)spatial->ptr)->rgb;

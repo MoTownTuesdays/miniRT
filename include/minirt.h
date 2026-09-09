@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/07 19:07:46 by pbindl            #+#    #+#             */
-/*   Updated: 2026/09/09 18:11:20 by pbindl           ###   ########.fr       */
+/*   Updated: 2026/09/09 20:03:08 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,6 +30,8 @@
 
 # define WHITE 0xFFFFFF
 # define BLACK 0
+
+# define EPSILON 1e-9
 
 // VECTOR
 typedef struct s_vec3

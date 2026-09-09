@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/19 18:01:01 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/09/08 19:58:06 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/09/09 19:58:18 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,7 @@ void	init_camera(t_camera *camera)
 		if (is_parallel_dot(camera->forward, world_up))
 			world_up = (t_vec3){0, 0, 1};
 	}
-	camera->right = vec_normalize(vec_cross(camera->forward, world_up));
+	camera->right = vec_normalize(vec_cross(world_up, camera->forward));
 	camera->up = vec_cross(camera->forward, camera->right);
 }
 

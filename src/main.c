@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/19 12:34:57 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/09/09 15:06:02 by pbindl           ###   ########.fr       */
+/*   Updated: 2026/09/09 18:52:56 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,7 +61,7 @@ int	main(int argc, char **argv)
 	init_camera(&sc.camera);
 	init_viewport(&vp, &sc.camera);
 	init_mlx(&mlx);
-	print_scene(&sc);
+	//print_scene(&sc);
 	run_algo(&sc, &mlx.img, &vp);
 	scene_free(&sc);
 	mlx_put_image_to_window(mlx.mlx_ptr, mlx.win_ptr, mlx.img.ptr, 0, 0);
