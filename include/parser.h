@@ -26,12 +26,13 @@
 # define SPHERE "sp"
 # define PLANE "pl"
 # define CYLINDER "cy"
+# define COMMENT "#"
 
 bool	ft_isspace(char c);
 bool	skip_spaces(char **s);
 
-int		atoi_range(char **s, int lower, int upper);
-float	atof_range(char **s, float lower, float upper);
+int		atoi_range(char **s, int lower, int upper, int *sign);
+double	atof_range(char **s, float lower, float upper);
 
 bool	parse_coords(char **s, t_vec3 *target, float lower, float upper);
 int		parse_color(char *s);

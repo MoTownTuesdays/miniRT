@@ -19,15 +19,16 @@ bool	parse_rt_file(int fd, t_scene *sc)
 	line = get_next_line(fd);
 	while (line)
 	{
+		printf("'%s'\n", line);
 		if (!parse_by_identifier(line, sc))
 		{
 			drain_gnl(fd);
-			return (NULL);
+			return (false);
 		}
 		free(line);
 		line = get_next_line(fd);
 	}
-	return (sc);
+	return (true);
 }
 
 bool	parse_by_identifier(char *s, t_scene *scene)
@@ -51,6 +52,8 @@ bool	parse_by_identifier(char *s, t_scene *scene)
 		return (parse_cylinder(s, &scene->cylinders));
 	else if (identifier[0] == SPHERE[0] && identifier[1] == SPHERE[1])
 		return (parse_sphere(s, &scene->spheres));
+	else if (identifier[0] == *COMMENT)
+		return (true);
 	else
 		return (!skip_spaces(&s));
 }

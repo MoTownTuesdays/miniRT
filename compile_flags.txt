@@ -1,0 +1,3 @@
+-I./include
+-I./libft
+-I./minilibx/linux

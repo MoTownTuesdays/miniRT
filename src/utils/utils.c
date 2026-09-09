@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/21 14:24:48 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/09/09 21:59:10 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/09/09 23:53:22 by pbindl           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,6 +14,9 @@
 
 int	encode_rgb(int red, int green, int blue)
 {
+	red = red * (red <= 255) + (red > 255) * 255;
+	green = green * (green <= 255) + (green > 255) * 255;
+	blue = blue * (blue <= 255) + (blue > 255) * 255;
 	return ((red << 16) | (green << 8) | blue);
 }
 
