@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/19 18:01:01 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/09/09 19:58:18 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/09/10 16:27:06 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,4 +57,13 @@ t_point3	get_pixel_point(t_camera *camera, t_viewport *vp, int x, int y)
 	point = vec_add(point, vec_scalar(camera->right, x_offset));
 	point = vec_add(point, vec_scalar(camera->up, -y_offset));
 	return (point);
+}
+
+void	init_light_colors(t_scene *sc)
+{
+	sc->light.color = vec_scalar(decode_rgb(sc->light.rgb),
+		sc->light.brightness / 255.0);
+
+	sc->ambient_light.color = vec_scalar(decode_rgb(sc->ambient_light.rgb),
+		sc->ambient_light.brightness / 255.0);
 }

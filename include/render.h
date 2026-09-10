@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/07 14:54:56 by pbindl            #+#    #+#             */
-/*   Updated: 2026/09/09 20:03:00 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/09/10 18:32:18 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,6 +25,8 @@ typedef struct s_quadratic_solution
 	double	t1;
 	double	t2;
 	double	discriminant;
+	double	d_dot_n;
+	double	oc_dot_n;
 }			t_quad;
 
 bool		set_closest_solution(double t1, double t2, double *solution);
