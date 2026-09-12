@@ -62,8 +62,8 @@ bool	parse_cylinder(char *s, t_cylinder ***cylinders)
 	if (!parse_coords(&s, &cy->normal, -1.0, 1.0))
 		return (false);
 	errno = 0;
-	cy->radius = atof_range(&s, 0, (double)5000 - 1) / 2;
-	cy->height = atof_range(&s, 0, (double)5000 - 1);
+	cy->radius = atof_range(&s, 0, INFINITY) / 2;
+	cy->height = atof_range(&s, 0, INFINITY);
 	cy->rgb = parse_color(s);
 	return (cy->rgb >= 0 && errno == 0);
 }
@@ -90,7 +90,7 @@ bool	parse_sphere(char *s, t_sphere ***spheres)
 	if (!parse_coords(&s, &sp->center, 0, 0))
 		return (false);
 	errno = 0;
-	sp->radius = atof_range(&s, 0, (double)5000 - 1) / 2;
+	sp->radius = atof_range(&s, 0, INFINITY) / 2;
 	sp->rgb = parse_color(s);
 	return (sp->rgb >= 0 && errno == 0);
 }

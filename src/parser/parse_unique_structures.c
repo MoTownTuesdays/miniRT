@@ -47,7 +47,7 @@ bool	parse_camera(char *s, t_camera *camera)
 		return (false);
 	printf("CAMERA after coords parsed\n");
 	errno = 0;
-	camera->fov = atoi_range(&s, 0, 180, &sign);
+	camera->fov = (int) atou_range(&s, 0, 180, &sign);
 	return (errno != EINVAL);
 }
 

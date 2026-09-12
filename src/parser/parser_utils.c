@@ -21,29 +21,28 @@ bool	skip_spaces(char **s)
 	return (**s != 0);
 }
 
-double	atof_range(char **s, float lower, float upper)
+double	atof_range(char **s, double lower, double upper)
 {
 	int		int_part;
 	int		sign;
 	double	fraction_part;
-	float	out;
+	double	out;
 
-	int_part = atoi_range(s, lower, upper, &sign);
+	int_part = atou_range(s, 0, 0, &sign);
 	if (**s != '.' || errno == EINVAL)
-		return ((float)int_part);
+		return ((double)int_part);
 	fraction_part = (double)ft_atoi(++(*s));
 	while (ft_isdigit(**s))
 		(*s)++;
 	out = abs(int_part);
 	if (fraction_part != 0)
 		out += fraction_part / pow(10.0, floor(log10(fraction_part)) + 1);
-	if ((out < lower || out > upper) && lower != upper)
+	if (!verify_range(out, lower, upper))
 		errno = EINVAL;
 	return (out * sign);
 }
 
-// TODO rename atou_range and return an unsigned integer
-int	atoi_range(char **s, int lower, int upper, int *sign)
+unsigned int	atou_range(char **s, int lower, int upper, int *sign)
 {
 	bool	digit_present;
 	int		out;
@@ -59,7 +58,7 @@ int	atoi_range(char **s, int lower, int upper, int *sign)
 		digit_present = true;
 		(*s)++;
 	}
-	if (!digit_present || ((out < lower || out > upper) && lower != upper))
+	if (!digit_present || !verify_range(out * (*sign), lower, upper))
 	{
 		errno = EINVAL;
 		printf("%f: %d, %d\n", (double)out, lower, upper);
@@ -67,7 +66,7 @@ int	atoi_range(char **s, int lower, int upper, int *sign)
 	return (out);
 }
 
-bool	parse_coords(char **s, t_vec3 *target, float lower, float upper)
+bool	parse_coords(char **s, t_vec3 *target, double lower, double upper)
 {
 	target->x = atof_range(s, 0, 0);
 	if (**s != ',')
@@ -82,9 +81,8 @@ bool	parse_coords(char **s, t_vec3 *target, float lower, float upper)
 	if (!ft_isdigit(**s) && **s != '-')
 		return (false);
 	target->z = atof_range(s, 0, 0);
-	if (target->x < lower || target->x > upper || target->y < lower
-		|| target->y > upper || target->z < lower || target->z > upper)
-		return (lower == upper);
+	if (!verify_range(target->x, lower, upper) || !verify_range(target->y, lower, upper) || !verify_range(target->z, lower, upper))
+		return (false);
 	return (errno == 0);
 }
 

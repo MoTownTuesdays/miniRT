@@ -28,3 +28,16 @@ bool	ft_isspace(char c)
 {
 	return (c == 32 || (c >= 8 && c <= 11));
 }
+
+bool verify_range(double n, double lower, double upper) {
+      if(lower == upper)
+            return true;
+
+      if(isfinite(lower) && n < lower)
+            return false;
+      
+      if(isfinite(upper) && n > upper)
+            return false;
+
+      return true;
+}

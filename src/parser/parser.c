@@ -35,6 +35,8 @@ bool	parse_by_identifier(char *s, t_scene *scene)
 {
 	char	*identifier;
 
+      if(*s == *COMMENT)
+            return (true);
 	if (check_duplicate(s))
 		return (false);
 	identifier = get_identifier(&s);
@@ -52,8 +54,6 @@ bool	parse_by_identifier(char *s, t_scene *scene)
 		return (parse_cylinder(s, &scene->cylinders));
 	else if (identifier[0] == SPHERE[0] && identifier[1] == SPHERE[1])
 		return (parse_sphere(s, &scene->spheres));
-	else if (identifier[0] == *COMMENT)
-		return (true);
 	else
 		return (!skip_spaces(&s));
 }
