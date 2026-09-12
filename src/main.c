@@ -62,7 +62,9 @@ int	main(int argc, char **argv)
 	init_viewport(&vp, &sc.camera);
 	init_mlx(&mlx);
 	print_scene(&sc);
+      printf("Starting rendering process...\n");
 	run_algo(&sc, &mlx.img, &vp);
+      printf("Done rendering.\n");
 	scene_free(&sc);
 	mlx_put_image_to_window(mlx.mlx_ptr, mlx.win_ptr, mlx.img.ptr, 0, 0);
 	mlx_key_hook(mlx.win_ptr, handle_key, &mlx);

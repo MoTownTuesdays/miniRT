@@ -1,7 +1,7 @@
 NAME		= miniRT
 
-CC			= cc
-CFLAGS		= -Wall -Wextra -Werror -g
+CC			= clang
+CFLAGS		= -Wall -Wextra -Werror -g -O3
 RM			= rm -rf
 MAKEFLAGS	+= --no-print-directory
 

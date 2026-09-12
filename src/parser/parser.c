@@ -19,7 +19,6 @@ bool	parse_rt_file(int fd, t_scene *sc)
 	line = get_next_line(fd);
 	while (line)
 	{
-		printf("'%s'\n", line);
 		if (!parse_by_identifier(line, sc))
 		{
 			drain_gnl(fd);
