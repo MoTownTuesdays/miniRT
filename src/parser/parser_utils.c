@@ -6,7 +6,7 @@
 /*   By: pbindl <pbindl@student.42berlin.de>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/07 19:26:03 by pbindl            #+#    #+#             */
-/*   Updated: 2026/09/07 15:35:36 by pbindl           ###   ########.fr       */
+/*   Updated: 2026/09/09 22:42:33 by pbindl           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,25 +21,28 @@ bool	skip_spaces(char **s)
 	return (**s != 0);
 }
 
-float	atof_range(char **s, float lower, float upper)
+double	atof_range(char **s, double lower, double upper)
 {
 	int		int_part;
-	int		fraction_part;
-	float	out;
+	int		sign;
+	double	fraction_part;
+	double	out;
 
-	int_part = atoi_range(s, 0, 0);
+	int_part = atou_range(s, 0, 0, &sign);
 	if (**s != '.' || errno == EINVAL)
-		return ((float)int_part);
-	fraction_part = ft_atoi(++(*s));
+		return ((double)int_part);
+	fraction_part = (double)ft_atoi(++(*s));
 	while (ft_isdigit(**s))
 		(*s)++;
-	out = int_part + 0.1 * fraction_part;
-	if ((out < lower || out > upper) && lower != upper)
+	out = abs(int_part);
+	if (fraction_part != 0)
+		out += fraction_part / pow(10.0, floor(log10(fraction_part)) + 1);
+	if (!verify_range(out, lower, upper))
 		errno = EINVAL;
-	return (out);
+	return (out * sign);
 }
 
-int	atoi_range(char **s, int lower, int upper)
+unsigned int	atou_range(char **s, int lower, int upper, int *sign)
 {
 	bool	digit_present;
 	int		out;
@@ -48,18 +51,22 @@ int	atoi_range(char **s, int lower, int upper)
 	out = ft_atoi(*s);
 	while (ft_isspace(**s))
 		(*s)++;
-	*s += **s == '-';
+	*sign = ((**s == '-') * -1) + (**s != '-');
+	*s += (**s == '-');
 	while (ft_isdigit(**s))
 	{
 		digit_present = true;
 		(*s)++;
 	}
-	if (!digit_present || ((out < lower || out > upper) && lower != upper))
+	if (!digit_present || !verify_range(out * (*sign), lower, upper))
+	{
 		errno = EINVAL;
+		printf("%f: %d, %d\n", (double)out, lower, upper);
+	}
 	return (out);
 }
 
-bool	parse_coords(char **s, t_vec3 *target, float lower, float upper)
+bool	parse_coords(char **s, t_vec3 *target, double lower, double upper)
 {
 	target->x = atof_range(s, 0, 0);
 	if (**s != ',')
@@ -74,34 +81,16 @@ bool	parse_coords(char **s, t_vec3 *target, float lower, float upper)
 	if (!ft_isdigit(**s) && **s != '-')
 		return (false);
 	target->z = atof_range(s, 0, 0);
-	if (target->x < lower || target->x > upper || target->y < lower
-		|| target->y > upper || target->z < lower || target->z > upper)
-		return (lower == upper);
-	return (true);
+	if (!verify_range(target->x, lower, upper) || !verify_range(target->y, lower, upper) || !verify_range(target->z, lower, upper))
+		return (false);
+	return (errno == 0);
 }
 
 int	parse_color(char *s)
 {
-	int	r;
-	int	g;
-	int	b;
+	t_vec3	values;
 
-	r = ft_atoi(s);
-	if (r < 0 || r > 255)
+	if (!parse_coords(&s, &values, 0, 255))
 		return (-1);
-	while (s && *s != ',')
-		s++;
-	if (!s)
-		return (-1);
-	g = ft_atoi(++s);
-	if (g < 0 || g > 255)
-		return (-1);
-	while (s && *s != ',')
-		s++;
-	if (!s)
-		return (-1);
-	b = ft_atoi(++s);
-	if (b < 0 || b > 255)
-		return (-1);
-	return ((r << 16) | (g << 8) | b);
+	return (encode_rgb(values.x, values.y, values.z));
 }

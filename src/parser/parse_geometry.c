@@ -9,7 +9,8 @@
 /*   Updated: 2026/09/07 15:35:24 by pbindl           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-
+// TODO investigate overflows 5000
+#include "limits.h"
 #include "parser.h"
 
 bool	parse_plane(char *s, t_plane ***planes)
@@ -61,8 +62,8 @@ bool	parse_cylinder(char *s, t_cylinder ***cylinders)
 	if (!parse_coords(&s, &cy->normal, -1.0, 1.0))
 		return (false);
 	errno = 0;
-	cy->radius = atof_range(&s, 0, FLT_MAX) / 2;
-	cy->height = atof_range(&s, 0, FLT_MAX);
+	cy->radius = atof_range(&s, 0, INFINITY) / 2;
+	cy->height = atof_range(&s, 0, INFINITY);
 	cy->rgb = parse_color(s);
 	return (cy->rgb >= 0 && errno == 0);
 }
@@ -89,7 +90,7 @@ bool	parse_sphere(char *s, t_sphere ***spheres)
 	if (!parse_coords(&s, &sp->center, 0, 0))
 		return (false);
 	errno = 0;
-	sp->radius = atof_range(&s, 0, FLT_MAX) / 2;
+	sp->radius = atof_range(&s, 0, INFINITY) / 2;
 	sp->rgb = parse_color(s);
 	return (sp->rgb >= 0 && errno == 0);
 }

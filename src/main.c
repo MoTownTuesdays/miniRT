@@ -6,12 +6,13 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/19 12:34:57 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/09/09 22:18:23 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/09/15 16:09:56 by pbindl           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minirt.h"
 #include <fcntl.h>
+#include <stdlib.h>
 #include <unistd.h>
 
 #define PARSER_FAILURE_MSG "parser failed\n"
@@ -51,6 +52,8 @@ int	main(int argc, char **argv)
 		return (1);
 	ft_bzero(&sc, sizeof(t_scene));
 	fd = open(argv[1], O_RDONLY);
+	if (fd < 0)
+		return (printf("File not found.\n"), EXIT_FAILURE);
 	if (!parse_rt_file(fd, &sc))
 	{
 		close(fd);
@@ -61,8 +64,10 @@ int	main(int argc, char **argv)
 	init_camera(&sc.camera);
 	init_viewport(&vp, &sc.camera);
 	init_mlx(&mlx);
-	//print_scene(&sc);
+	print_scene(&sc);
+	printf("Starting rendering process...\n");
 	run_algo(&sc, &mlx.img, &vp);
+	printf("Done rendering.\n");
 	scene_free(&sc);
 	mlx_put_image_to_window(mlx.mlx_ptr, mlx.win_ptr, mlx.img.ptr, 0, 0);
 	mlx_key_hook(mlx.win_ptr, handle_key, &mlx);
