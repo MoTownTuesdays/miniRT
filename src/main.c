@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/19 12:34:57 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/09/15 16:09:56 by pbindl           ###   ########.fr       */
+/*   Updated: 2026/09/15 16:31:55 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,7 +64,7 @@ int	main(int argc, char **argv)
 	init_camera(&sc.camera);
 	init_viewport(&vp, &sc.camera);
 	init_mlx(&mlx);
-	print_scene(&sc);
+	init_light_colors(&sc);
 	printf("Starting rendering process...\n");
 	run_algo(&sc, &mlx.img, &vp);
 	printf("Done rendering.\n");

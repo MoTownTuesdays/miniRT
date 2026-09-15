@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/28 19:44:59 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/08/31 16:15:24 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/09/15 16:32:52 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,21 +57,16 @@ void	cy_set_quadratic_values(const t_cylinder *cy, const t_ray *ray,
 		- square(cy->radius);
 }
 
-bool	is_parallel_cross(t_vec3 v1, t_vec3 v2)
+t_point3	get_pixel_point(t_camera *camera, t_viewport *vp, int x, int y)
 {
-	t_vec3	cross;
-	double	v1_sq;
-	double	v2_sq;
-	double	cross_sq;
+	t_point3	point;
+	double		x_offset;
+	double		y_offset;
 
-	cross = vec_cross(v1, v2);
-	v1_sq = pow(v1.x, 2) + pow(v1.y, 2) + pow(v1.z, 2);
-	v2_sq = pow(v2.x, 2) + pow(v2.y, 2) + pow(v2.z, 2);
-	cross_sq = pow(cross.x, 2) + pow(cross.y, 2) + pow(cross.z, 2);
-	return (cross_sq < EPSILON * v1_sq * v2_sq);
-}
-
-bool	is_parallel_dot(t_vec3 v1, t_vec3 v2)
-{
-	return (fabs(vec_dot(v1, v2)) > 1 - EPSILON);
+	x_offset = (x + 0.5) * vp->pxl_width;
+	y_offset = (y + 0.5) * vp->pxl_height;
+	point = vp->top_left;
+	point = vec_add(point, vec_scalar(camera->right, x_offset));
+	point = vec_add(point, vec_scalar(camera->up, -y_offset));
+	return (point);
 }

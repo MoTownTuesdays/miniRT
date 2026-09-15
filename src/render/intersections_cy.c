@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/28 12:59:54 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/09/08 16:21:10 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/09/15 16:33:04 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,14 +33,17 @@ bool	cy_get_intersection(const t_cylinder *cy, t_ray *ray,
 	if (solve_quadratic(&quad))
 		are_solutions_in_cy(cy, ray, &quad, &solution);
 	cy_set_cap_plane(cy, &cy_cap, vec_scalar(cy->normal, cy->height / 2.0));
-	if (is_solution_in_cap(cy, ray, &cy_cap, &cap_solution) && (solution < 0.0
-			|| cap_solution < solution))
+	if (is_solution_in_cap(cy, ray, &cy_cap, &cap_solution)
+		&& (solution <= EPSILON || cap_solution < solution))
 		solution = cap_solution;
-	cy_set_cap_plane(cy, &cy_cap, vec_scalar(cy->normal, -(cy->height / 2.0)));
-	if (is_solution_in_cap(cy, ray, &cy_cap, &cap_solution) && (solution < 0.0
-			|| cap_solution < solution))
-		solution = cap_solution;
-	if (solution < 0.0)
+	else
+	{
+		cy_set_cap_plane(cy, &cy_cap, vec_scalar(cy->normal, -(cy->height / 2.0)));
+		if (is_solution_in_cap(cy, ray, &cy_cap, &cap_solution)
+			&& (solution <= EPSILON || cap_solution < solution))
+			solution = cap_solution;
+	}
+	if (solution <= EPSILON)
 		return (false);
 	*hit_point = ray_at(ray, solution);
 	return (true);
@@ -88,7 +91,7 @@ static bool	is_solution_in_cy(const t_cylinder *cy, double t, t_ray *ray)
 	t_vec3		pc;
 	double		d;
 
-	if (t < 0.0)
+	if (t <= EPSILON)
 		return (false);
 	p = ray_at(ray, t);
 	pc = vec_sub(p, cy->center);

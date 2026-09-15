@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/19 11:50:17 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/09/09 18:16:47 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/09/15 16:22:16 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,4 +44,9 @@ double	distance(t_point3 *a, t_point3 *b)
 double	square(double x)
 {
 	return (x * x);
+}
+
+bool	is_parallel_dot(t_vec3 v1, t_vec3 v2)
+{
+	return (fabs(vec_dot(v1, v2)) > 1 - EPSILON);
 }

@@ -6,7 +6,11 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/07 14:56:17 by pbindl            #+#    #+#             */
+<<<<<<< Updated upstream
 /*   Updated: 2026/09/09 17:12:04 by pbindl           ###   ########.fr       */
+=======
+/*   Updated: 2026/09/15 13:25:26 by mhamedin         ###   ########.fr       */
+>>>>>>> Stashed changes
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,6 +34,7 @@ typedef struct s_spatial
 	t_spatial_type	type;
 	double			distance;
 	void			*ptr;
+<<<<<<< Updated upstream
 }					t_spatial;
 
 t_ray				ray_from_camera(t_camera *cam, t_viewport *vp, int u,
@@ -42,5 +47,16 @@ bool				is_lighted(t_scene *sc, t_point3 point);
 t_vec3				get_surface_normal(t_spatial *spatial, t_point3 point);
 t_vec3				get_direct_light(t_scene *sc, t_vec3 surface_normal,
 						t_point3 point);
+=======
+}	t_spatial;
+
+
+bool	find_closest_intersection(t_ray ray, t_scene *sc,
+			t_spatial *target, t_point3 *intersection);
+
+bool	is_lighted(t_scene *sc, t_point3 point);
+t_vec3	get_surface_normal(t_spatial *spatial, t_point3 point);
+t_vec3	get_direct_light(t_scene *sc, t_vec3 surface_normal, t_point3 point);
+>>>>>>> Stashed changes
 
 #endif

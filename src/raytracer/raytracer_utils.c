@@ -3,54 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   raytracer_utils.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: pbindl <pbindl@student.42berlin.de>        +#+  +:+       +#+        */
+/*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/07 15:11:27 by pbindl            #+#    #+#             */
-/*   Updated: 2026/09/09 21:53:40 by pbindl           ###   ########.fr       */
+/*   Updated: 2026/09/15 16:30:41 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "raytracer.h"
-
-int	multiply_colors(int a, int b, double intensity)
-{
-	t_vec3	a_decoded;
-	t_vec3	b_decoded;
-
-	a_decoded = decode_rgb(a);
-	b_decoded = decode_rgb(b);
-	return (encode_rgb(a_decoded.x * b_decoded.x * intensity, a_decoded.y
-			* b_decoded.y * intensity, a_decoded.z * b_decoded.z * intensity));
-}
-
-int	add_ambient(int rgb, t_ambient_light *ambient_light)
-{
-	t_vec3	rgb_decoded;
-	t_vec3	ambient_decoded;
-
-	rgb_decoded = decode_rgb(rgb);
-	ambient_decoded = decode_rgb(ambient_light->rgb);
-	rgb_decoded.x = fmin(rgb_decoded.x + ambient_decoded.x
-			* ambient_light->brightness, 255);
-	rgb_decoded.y = fmin(rgb_decoded.y + ambient_decoded.y
-			* ambient_light->brightness, 255);
-	rgb_decoded.z = fmin(rgb_decoded.z + ambient_decoded.z
-			* ambient_light->brightness, 255);
-	return (encode_rgb(rgb_decoded.x, rgb_decoded.y, rgb_decoded.z));
-}
-
-bool	is_lighted(t_scene *sc, t_point3 point)
-{
-	t_ray		ray;
-	t_spatial	spatial;
-	t_point3	intersection;
-
-	ray.origin = sc->light.center;
-	ray.direction = vec_normalize(vec_sub(point, sc->light.center));
-	if (!find_closest_intersection(ray, sc, &spatial, &intersection))
-		return (true);
-	return (vec_magnitude(point) - vec_magnitude(intersection) <= EPSILON);
-}
 
 t_vec3	get_surface_normal(t_spatial *spatial, t_point3 point)
 {
@@ -73,6 +33,11 @@ t_vec3	get_surface_normal(t_spatial *spatial, t_point3 point)
 		return (vec_normalize(vec_sub(point, axis_point)));
 	}
 	return (((t_plane *)spatial->ptr)->normal);
+}
+
+static double	distance_sqrd(t_point3 *a, t_point3 *b)
+{
+	return (square(a->x - b->x) + square(a->y - b->y) + square(a->z - b->z));
 }
 
 t_vec3	get_direct_light(t_scene *sc, t_vec3 surface_normal, t_point3 point)
