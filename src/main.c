@@ -60,6 +60,7 @@ int	main(int argc, char **argv)
 		printf(PARSER_FAILURE_MSG);
 		exit(EXIT_FAILURE);
 	}
+      normalize_all_colors(&sc);
 	close(fd);
 	init_camera(&sc.camera);
 	init_viewport(&vp, &sc.camera);

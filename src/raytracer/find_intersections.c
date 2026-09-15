@@ -28,7 +28,7 @@ static void	update_closest(t_ray *ray, t_spatial *target,
 	}
 }
 
-static void	find_planes(t_ray *ray, t_scene *sc, t_spatial *target,
+void	find_planes(t_ray *ray, t_scene *sc, t_spatial *target,
 		t_point3 *intersection)
 {
 	int			i;
@@ -47,7 +47,7 @@ static void	find_planes(t_ray *ray, t_scene *sc, t_spatial *target,
 	}
 }
 
-static void	find_cylinders(t_ray *ray, t_scene *sc, t_spatial *target,
+void	find_cylinders(t_ray *ray, t_scene *sc, t_spatial *target,
 		t_point3 *intersection)
 {
 	int			i;
@@ -67,7 +67,7 @@ static void	find_cylinders(t_ray *ray, t_scene *sc, t_spatial *target,
 	}
 }
 
-static void	find_spheres(t_ray *ray, t_scene *sc, t_spatial *target,
+void	find_spheres(t_ray *ray, t_scene *sc, t_spatial *target,
 		t_point3 *intersection)
 {
 	int			i;

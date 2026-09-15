@@ -12,6 +12,21 @@
 
 #include "minirt.h"
 
+double fast_inv_sqrt(double number) {
+      long i;
+      float x2;
+      float y;
+
+      x2 = ((float)number) * 0.5F;
+      y = number;
+      i = *(long *) &y;
+      i  = 0x5f3759df - ( i >> 1 );
+      y = *(float *) &i;
+      y = y * (1.5F - (x2 * y * y));
+
+      return (double)y;
+}
+
 inline double	vec_magnitude(t_vec3 vec)
 {
 	return (sqrt(pow(vec.x, 2) + pow(vec.y, 2) + pow(vec.z, 2)));

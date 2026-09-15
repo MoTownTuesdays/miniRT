@@ -63,21 +63,17 @@ int	raytracer(t_scene *sc, t_ray ray)
 {
 	t_spatial	spatial;
 	t_point3	intersection;
-	t_vec3		color_light_direct;
-	t_vec3		color_light_ambient;
 	t_vec3		out;
 
 	if (!find_closest_intersection(ray, sc, &spatial, &intersection))
 		return (BLACK);
-	color_light_direct = vec_scalar(decode_rgb(sc->light.rgb),
-			sc->light.brightness * 1.0 / 255.0);
-	color_light_ambient = vec_scalar(decode_rgb(sc->ambient_light.rgb),
-			sc->ambient_light.brightness * 1.0 / 255.0);
 	if (is_lighted(sc, intersection))
-		out = get_diffuse(&spatial, &sc->light, color_light_direct,
+		out = get_diffuse(&spatial, &sc->light, sc->light.normalized_rgb,
 				intersection);
 	else
 		out = (t_vec3){0, 0, 0};
-	out = vec_add(out, get_ambient(&spatial, color_light_ambient));
+	out = vec_add(out, get_ambient(&spatial, sc->ambient_light.normalized_rgb));
 	return (encode_rgb(out.x * 255, out.y * 255, out.z * 255));
 }
+
+

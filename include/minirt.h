@@ -43,8 +43,10 @@ typedef struct s_vec3
 
 // use for when it's point and not a vector
 typedef t_vec3		t_point3;
+typedef t_vec3          t_color3;
 
-double				square(double xo);
+double fast_inv_sqrt(double number);
+double		square(double xo);
 // add src to dst
 t_vec3				vec_add(t_vec3 dst, t_vec3 src);
 // subtract v1 from v2
@@ -83,6 +85,7 @@ typedef struct s_sphere
 	t_point3		center;
 	double			radius;
 	int				rgb;
+      t_color3                normalized_rgb;
 }					t_sphere;
 
 // returns true if there is an intersection between ray and sp, stores the
@@ -98,6 +101,7 @@ typedef struct s_cylinder
 	double			radius;
 	double			height;
 	int				rgb;
+      t_color3                normalized_rgb;
 }					t_cylinder;
 
 // returns true if there is an intersection between ray and cy, stores the
@@ -111,6 +115,7 @@ typedef struct s_plane
 	t_point3		center;
 	t_vec3			normal;
 	int				rgb;
+      t_color3                normalized_rgb;
 }					t_plane;
 
 // returns true if there is an intersection between ray and pl, stores the
@@ -123,12 +128,14 @@ typedef struct s_light
 	t_point3		center;
 	float			brightness;
 	int				rgb;
+      t_color3                normalized_rgb;
 }					t_light;
 
 typedef struct s_ambient_light
 {
 	double			brightness;
 	int				rgb;
+      t_color3                normalized_rgb;
 }					t_ambient_light;
 
 typedef struct s_camera
@@ -192,6 +199,7 @@ void				put_pixel(t_img *img, int x, int y, int color);
 // This simply encodes red, green, and blue values into returned integer.
 int					encode_rgb(int red, int green, int blue);
 t_vec3				decode_rgb(int color);
+void normalize_all_colors(t_scene *sc);
 
 double				degree_to_radian(double degree);
 void				init_camera(t_camera *camera);
