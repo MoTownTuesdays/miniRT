@@ -1,11 +1,8 @@
 NAME		= miniRT
 
 CC			= cc
-<<<<<<< HEAD
 CFLAGS		= -Wall -Wextra -Werror -g -O3
-=======
-CFLAGS		= -Wall -Wextra -Werror -O
->>>>>>> optimization_mo
+
 RM			= rm -rf
 MAKEFLAGS	+= --no-print-directory
 

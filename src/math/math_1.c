@@ -22,7 +22,7 @@ t_vec3	vec_cross(t_vec3 v1, t_vec3 v2)
 	return (result);
 }
 
-t_vec3	vec_normalize(t_vec3 src)
+/*t_vec3	vec_normalize(t_vec3 src)
 {
 	double	magnitude;
 
@@ -33,6 +33,12 @@ t_vec3	vec_normalize(t_vec3 src)
 	src.y /= magnitude;
 	src.z /= magnitude;
 	return (src);
+}*/
+
+t_vec3 vec_normalize(t_vec3 src) {
+      double len_sq = vec_dot(src, src);
+      double inv_len = 1.0/sqrt(len_sq);
+      return vec_scalar(src, inv_len);
 }
 
 double	distance(t_point3 *a, t_point3 *b)
