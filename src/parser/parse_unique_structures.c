@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parse_unique_structures.c                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: pbindl <pbindl@student.42berlin.de>        +#+  +:+       +#+        */
+/*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/07 19:23:31 by pbindl            #+#    #+#             */
-/*   Updated: 2026/09/07 15:53:47 by pbindl           ###   ########.fr       */
+/*   Updated: 2026/09/15 17:44:54 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,16 +36,12 @@ bool	parse_camera(char *s, t_camera *camera)
 {
 	int	sign;
 
-	printf("CAMERA\n");
 	if (*s != '-' && !ft_isdigit(*s) && !ft_isspace(*s))
 		return (false);
-	printf("CAMERA after digits parsed\n");
 	if (!parse_coords(&s, &camera->viewpoint, 0, 0))
 		return (false);
-	printf("CAMERA after viewpoint parsed\n");
 	if (!parse_coords(&s, &camera->orientation, 0, 0))
 		return (false);
-	printf("CAMERA after coords parsed\n");
 	errno = 0;
 	camera->fov = (int) atou_range(&s, 0, 180, &sign);
 	return (errno != EINVAL);
@@ -55,10 +51,8 @@ bool	parse_light(char *s, t_light *light)
 {
 	if (*s != '-' && !ft_isdigit(*s) && !ft_isspace(*s))
 		return (false);
-	printf("skipped spaces\n");
 	if (!parse_coords(&s, &light->center, 0, 0))
 		return (false);
-	printf("parsed coords\n");
 	errno = 0;
 	light->brightness = atof_range(&s, 0.0, 1.0);
 	light->rgb = parse_color(s);

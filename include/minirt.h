@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/15 16:38:56 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/09/15 16:40:47 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/09/15 17:46:50 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -173,12 +173,12 @@ void				print_scene(const t_scene *scene);
 
 typedef struct s_img
 {
-	void			*ptr;
-	char			*addr;
-	int bpp; // bits per pixel
-	int				line_len;
-	int				endian;
-}					t_img;
+	void	*ptr;
+	char	*addr;
+	int 	bpp;
+	int		line_len;
+	int		endian;
+}	t_img;
 
 typedef struct s_mlx_data
 {
@@ -195,7 +195,7 @@ void				put_pixel(t_img *img, int x, int y, int color);
 
 // This simply encodes red, green, and blue values into returned integer.
 int					encode_rgb(int red, int green, int blue);
-t_vec3				decode_rgb(int color);
+t_color3			decode_rgb(int color);
 void				normalize_all_colors(t_scene *sc);
 
 double				degree_to_radian(double degree);
@@ -203,8 +203,6 @@ void				init_camera(t_camera *camera);
 void				init_viewport(t_viewport *viewport, t_camera *camera);
 t_point3			get_pixel_point(t_camera *camera, t_viewport *vp, int x,
 						int y);
-void				test_rays(t_camera *cam, t_viewport *vp, int x, int y);
-
 t_ray				make_ray(t_camera *camera, t_point3 pixel_point);
 int					raytracer(t_scene *sc, t_ray ray);
 

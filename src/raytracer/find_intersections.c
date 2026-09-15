@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/07 15:29:33 by pbindl            #+#    #+#             */
-/*   Updated: 2026/09/15 17:36:06 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/09/15 17:41:27 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,6 @@
 static void	update_closest(t_spatial *target, t_spatial *candidate,
 		double candidate_t)
 {
-
 	if (target->ptr == NULL || candidate_t < target->distance)
 	{
 		target->distance = candidate_t;

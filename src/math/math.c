@@ -6,26 +6,11 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/19 11:50:24 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/09/10 17:48:41 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/09/15 17:41:49 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minirt.h"
-
-double fast_inv_sqrt(double number) {
-      long i;
-      float x2;
-      float y;
-
-      x2 = ((float)number) * 0.5F;
-      y = number;
-      i = *(long *) &y;
-      i  = 0x5f3759df - ( i >> 1 );
-      y = *(float *) &i;
-      y = y * (1.5F - (x2 * y * y));
-
-      return (double)y;
-}
 
 inline double	vec_magnitude(t_vec3 vec)
 {

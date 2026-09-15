@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/19 18:01:01 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/09/15 13:01:53 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/09/15 17:40:51 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,13 +43,4 @@ void	init_viewport(t_viewport *viewport, t_camera *camera)
 				viewport->center,
 				vec_scalar(camera->right, viewport->width / 2)),
 			vec_scalar(camera->up, viewport->height / 2));
-}
-
-void	init_light_colors(t_scene *sc)
-{
-	sc->light.color = vec_scalar(decode_rgb(sc->light.rgb),
-		sc->light.brightness / 255.0);
-
-	sc->ambient_light.color = vec_scalar(decode_rgb(sc->ambient_light.rgb),
-		sc->ambient_light.brightness / 255.0);
 }

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parser_utils.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: pbindl <pbindl@student.42berlin.de>        +#+  +:+       +#+        */
+/*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/07 19:26:03 by pbindl            #+#    #+#             */
-/*   Updated: 2026/09/09 22:42:33 by pbindl           ###   ########.fr       */
+/*   Updated: 2026/09/15 17:45:13 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,10 +59,7 @@ unsigned int	atou_range(char **s, int lower, int upper, int *sign)
 		(*s)++;
 	}
 	if (!digit_present || !verify_range(out * (*sign), lower, upper))
-	{
 		errno = EINVAL;
-		printf("%f: %d, %d\n", (double)out, lower, upper);
-	}
 	return (out);
 }
 
