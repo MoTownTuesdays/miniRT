@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/19 12:34:57 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/09/15 16:09:56 by pbindl           ###   ########.fr       */
+/*   Updated: 2026/09/15 16:54:19 by pbindl           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,7 +32,7 @@ void	run_algo(t_scene *sc, t_img *img, t_viewport *vp)
 		while (v < (int)WIN_HEIGHT)
 		{
 			initial_ray = make_ray(&sc->camera, get_pixel_point(&sc->camera, vp,
-						u, v)); // make ray function needs rework
+						u, v));
 			pixel_color = raytracer(sc, initial_ray);
 			put_pixel(img, u, v, pixel_color);
 			v++;
@@ -60,7 +60,7 @@ int	main(int argc, char **argv)
 		printf(PARSER_FAILURE_MSG);
 		exit(EXIT_FAILURE);
 	}
-      normalize_all_colors(&sc);
+	normalize_all_colors(&sc);
 	close(fd);
 	init_camera(&sc.camera);
 	init_viewport(&vp, &sc.camera);

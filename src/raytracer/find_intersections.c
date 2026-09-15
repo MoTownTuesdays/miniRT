@@ -13,8 +13,7 @@
 #include "raytracer.h"
 
 static void	update_closest(t_ray *ray, t_spatial *target,
-		t_point3 *intersection, t_spatial *candidate,
-		t_point3 candidate_point)
+		t_point3 *intersection, t_spatial *candidate, t_point3 candidate_point)
 {
 	double	d;
 
@@ -59,8 +58,7 @@ void	find_cylinders(t_ray *ray, t_scene *sc, t_spatial *target,
 	{
 		candidate.type = CylinderType;
 		candidate.ptr = sc->cylinders[i];
-		if (cy_get_intersection(sc->cylinders[i], ray,
-				&candidate_point))
+		if (cy_get_intersection(sc->cylinders[i], ray, &candidate_point))
 			update_closest(ray, target, intersection, &candidate,
 				candidate_point);
 		i++;
@@ -86,8 +84,8 @@ void	find_spheres(t_ray *ray, t_scene *sc, t_spatial *target,
 	}
 }
 
-bool	find_closest_intersection(t_ray ray, t_scene *sc,
-		t_spatial *target, t_point3 *intersection)
+bool	find_closest_intersection(t_ray ray, t_scene *sc, t_spatial *target,
+		t_point3 *intersection)
 {
 	target->ptr = NULL;
 	target->distance = -1;

@@ -81,7 +81,8 @@ bool	parse_coords(char **s, t_vec3 *target, double lower, double upper)
 	if (!ft_isdigit(**s) && **s != '-')
 		return (false);
 	target->z = atof_range(s, 0, 0);
-	if (!verify_range(target->x, lower, upper) || !verify_range(target->y, lower, upper) || !verify_range(target->z, lower, upper))
+	if (!verify_range(target->x, lower, upper) || !verify_range(target->y,
+			lower, upper) || !verify_range(target->z, lower, upper))
 		return (false);
 	return (errno == 0);
 }

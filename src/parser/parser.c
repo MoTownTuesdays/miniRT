@@ -34,8 +34,8 @@ bool	parse_by_identifier(char *s, t_scene *scene)
 {
 	char	*identifier;
 
-      if(*s == *COMMENT)
-            return (true);
+	if (*s == *COMMENT)
+		return (true);
 	if (check_duplicate(s))
 		return (false);
 	identifier = get_identifier(&s);
