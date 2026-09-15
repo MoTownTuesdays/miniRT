@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/19 11:50:17 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/09/15 16:22:16 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/09/15 16:47:40 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,8 +37,7 @@ t_vec3	vec_normalize(t_vec3 src)
 
 double	distance(t_point3 *a, t_point3 *b)
 {
-	return (sqrt(pow(a->x - b->x, 2) + pow(a->y - b->y, 2) + pow(a->z - b->z,
-				2)));
+	return (sqrt(square(a->x - b->x) + square(a->y - b->y) + square(a->z - b->z)));
 }
 
 double	square(double x)

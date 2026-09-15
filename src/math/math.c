@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/19 11:50:24 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/09/09 18:16:41 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/09/10 17:48:41 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 
 inline double	vec_magnitude(t_vec3 vec)
 {
-	return (sqrt(pow(vec.x, 2) + pow(vec.y, 2) + pow(vec.z, 2)));
+	return (sqrt(square(vec.x) + square(vec.y) + square(vec.z)));
 }
 
 inline double	vec_dot(t_vec3 v1, t_vec3 v2)

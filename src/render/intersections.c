@@ -6,41 +6,42 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/25 16:16:41 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/09/08 16:21:12 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/09/10 18:59:21 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "render.h"
 
-bool	sp_get_intersection(const t_sphere *sp, t_ray *ray, t_point3 *hit_point)
+bool	sp_get_intersection(const t_sphere *sp, t_ray *ray, double *t)
 {
 	t_quad	quad;
 	double	solution;
 	t_vec3	oc;
 
 	oc = vec_sub(ray->origin, sp->center);
-	quad.a = vec_dot(ray->direction, ray->direction);
+	// this vec_dot(ray->direction, ray->direction) == 1
+	quad.a = 1.0;
 	quad.b = 2.0 * vec_dot(ray->direction, oc);
 	quad.c = vec_dot(oc, oc) - square(sp->radius);
 	if (!solve_quadratic(&quad))
 		return (false);
 	if (!set_closest_solution(quad.t1, quad.t2, &solution))
 		return (false);
-	*hit_point = ray_at(ray, solution);
+	*t = solution;
 	return (true);
 }
 
-bool	pl_get_intersection(const t_plane *pl, t_ray *ray, t_point3 *hit_point)
+bool	pl_get_intersection(const t_plane *pl, t_ray *ray, double *t)
 {
 	double	denom;
-	double	t;
+	double	solution;
 
 	denom = vec_dot(ray->direction, pl->normal);
 	if (fabs(denom) < EPSILON)
 		return (false);
-	t = (vec_dot(vec_sub(pl->center, ray->origin), pl->normal)) / denom;
-	if (t < EPSILON)
+	solution = (vec_dot(vec_sub(pl->center, ray->origin), pl->normal)) / denom;
+	if (solution < EPSILON)
 		return (false);
-	*hit_point = ray_at(ray, t);
+	*t = solution;
 	return (true);
 }
