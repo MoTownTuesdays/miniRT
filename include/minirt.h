@@ -172,12 +172,12 @@ void	print_scene(const t_scene *scene);
 
 typedef struct s_img
 {
-	void	*ptr;
-	char	*addr;
-	int 	bpp;
-	int		line_len;
-	int		endian;
-}	t_img;
+	void			*ptr;
+	char			*addr;
+	int				bpp;
+	int				line_len;
+	int				endian;
+}					t_img;
 
 typedef struct s_mlx_data
 {

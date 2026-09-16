@@ -27,7 +27,7 @@ bool	parse_rt_file(int fd, t_scene *sc)
 		free(line);
 		line = get_next_line(fd);
 	}
-	return (true);
+	return (check_duplicate(CAMERA));
 }
 
 bool	parse_by_identifier(char *s, t_scene *scene)

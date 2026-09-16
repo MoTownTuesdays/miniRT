@@ -34,13 +34,16 @@ bool	parse_ambient_lighting(char *s, t_ambient_light *ambient_light)
 
 bool	parse_camera(char *s, t_camera *camera)
 {
-	int	sign;
+	int				sign;
+	static t_vec3	null_vec = (t_vec3){0, 0, 0};
 
 	if (*s != '-' && !ft_isdigit(*s) && !ft_isspace(*s))
 		return (false);
 	if (!parse_coords(&s, &camera->viewpoint, 0, 0))
 		return (false);
 	if (!parse_coords(&s, &camera->orientation, 0, 0))
+		return (false);
+	if (ft_memcmp(&camera->orientation, &null_vec, sizeof(t_vec3)) == 0)
 		return (false);
 	camera->orientation = vec_normalize(camera->orientation);
 	errno = 0;
