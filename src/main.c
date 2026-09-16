@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/19 12:34:57 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/09/15 17:06:16 by pbindl           ###   ########.fr       */
+/*   Updated: 2026/09/15 18:05:51 by pbindl           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,24 +21,24 @@
 
 void	run_algo(t_scene *sc, t_img *img, t_viewport *vp)
 {
-	int		u;
-	int		v;
+	int		x;
+	int		y;
 	int		pixel_color;
 	t_ray	initial_ray;
 
-	u = 0;
-	while (u < (int)WIN_WIDTH)
+	y = 0;
+	while (y < (int)WIN_HEIGHT)
 	{
-		v = 0;
-		while (v < (int)WIN_HEIGHT)
+		x = 0;
+		while (x < (int)WIN_WIDTH)
 		{
 			initial_ray = make_ray(&sc->camera, get_pixel_point(&sc->camera, vp,
-						u, v));
+						x, y));
 			pixel_color = raytracer(sc, initial_ray);
-			put_pixel(img, u, v, pixel_color);
-			v++;
+			put_pixel(img, x, y, pixel_color);
+			x++;
 		}
-		u++;
+		y++;
 	}
 }
 
@@ -59,7 +59,6 @@ void	start_render(t_scene *sc, t_viewport *vp, t_mlx *mlx)
 	init_viewport(vp, &sc->camera);
 	normalize_all_colors(sc);
 	init_mlx(mlx);
-	// print_scene(&sc);
 	start = get_time_ms();
 	run_algo(sc, &mlx->img, vp);
 	end = get_time_ms();
@@ -90,6 +89,7 @@ int	main(int argc, char **argv)
 		printf(PARSER_FAILURE_MSG);
 		exit(EXIT_FAILURE);
 	}
+	print_scene(&sc);
 	normalize_all_colors(&sc);
 	close(fd);
 	start_render(&sc, &vp, &mlx);

@@ -55,11 +55,12 @@ void	cy_set_quadratic_values(const t_cylinder *cy, const t_ray *ray,
 {
 	// vec_dot(ray->direction, ray->direction) == 1 since it was normalized
 	*oc = vec_sub(ray->origin, cy->center);
-	quad->d_dot_n = vec_dot(ray->direction, cy->normal);;
+	quad->d_dot_n = vec_dot(ray->direction, cy->normal);
+	;
 	quad->oc_dot_n = vec_dot(*oc, cy->normal);
 	quad->a = 1.0 - square(quad->d_dot_n);
-	quad->b = 2.0 * (vec_dot(ray->direction, *oc)
-			 - quad->d_dot_n * quad->oc_dot_n);
+	quad->b = 2.0 * (vec_dot(ray->direction, *oc) - quad->d_dot_n
+			* quad->oc_dot_n);
 	quad->c = vec_dot(*oc, *oc) - square(quad->oc_dot_n) - square(cy->radius);
 }
 
@@ -76,4 +77,3 @@ t_point3	get_pixel_point(t_camera *camera, t_viewport *vp, int x, int y)
 	point = vec_add(point, vec_scalar(camera->up, -y_offset));
 	return (point);
 }
-

@@ -37,19 +37,21 @@ t_vec3	vec_normalize(t_vec3 src)
 }
 	*/
 
-t_vec3 vec_normalize(t_vec3 src)
+t_vec3	vec_normalize(t_vec3 src)
 {
-    double len_sq;
-    double inv_len;
+	double	len_sq;
+	double	inv_len;
 
 	len_sq = vec_dot(src, src);
 	inv_len = 1.0 / sqrt(len_sq);
-    return (vec_scalar(src, inv_len));
+	inv_len *= len_sq != 0;
+	return (vec_scalar(src, inv_len));
 }
 
 double	distance(t_point3 *a, t_point3 *b)
 {
-	return (sqrt(square(a->x - b->x) + square(a->y - b->y) + square(a->z - b->z)));
+	return (sqrt(square(a->x - b->x) + square(a->y - b->y) + square(a->z
+				- b->z)));
 }
 
 double	square(double x)
