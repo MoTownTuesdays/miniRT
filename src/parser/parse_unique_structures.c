@@ -42,8 +42,9 @@ bool	parse_camera(char *s, t_camera *camera)
 		return (false);
 	if (!parse_coords(&s, &camera->orientation, 0, 0))
 		return (false);
+	camera->orientation = vec_normalize(camera->orientation);
 	errno = 0;
-	camera->fov = (int) atou_range(&s, 0, 180, &sign);
+	camera->fov = (int)atou_range(&s, 0, 180, &sign);
 	return (errno != EINVAL);
 }
 

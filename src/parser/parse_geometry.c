@@ -6,10 +6,9 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/07 19:20:13 by pbindl            #+#    #+#             */
-/*   Updated: 2026/09/07 15:35:24 by pbindl           ###   ########.fr       */
+/*   Updated: 2026/09/16 19:20:22 by pbindl           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-// TODO investigate overflows 5000
 #include "limits.h"
 #include "parser.h"
 
@@ -36,6 +35,7 @@ bool	parse_plane(char *s, t_plane ***planes)
 		return (false);
 	if (!parse_coords(&s, &pl->normal, -1.0, 1.0))
 		return (false);
+	pl->normal = vec_normalize(pl->normal);
 	pl->rgb = parse_color(s);
 	return (pl->rgb >= 0);
 }
@@ -61,6 +61,7 @@ bool	parse_cylinder(char *s, t_cylinder ***cylinders)
 		return (false);
 	if (!parse_coords(&s, &cy->normal, -1.0, 1.0))
 		return (false);
+	cy->normal = vec_normalize(cy->normal);
 	errno = 0;
 	cy->radius = atof_range(&s, 0, INFINITY) / 2;
 	cy->height = atof_range(&s, 0, INFINITY);
