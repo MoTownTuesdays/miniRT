@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/15 16:38:56 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/09/15 18:40:20 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/09/16 19:41:37 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,9 +36,9 @@
 // VECTOR
 typedef struct s_vec3
 {
-	double	x;
-	double	y;
-	double	z;
+	float	x;
+	float	y;
+	float	z;
 }	t_vec3;
 
 // use for when it's point and not a vector
@@ -46,23 +46,23 @@ typedef t_vec3		t_point3;
 // use for when colors are stored in vector format
 typedef t_vec3		t_color3;
 
-double				square(double xo);
+float				square(float xo);
 // add src to dst
 t_vec3				vec_add(t_vec3 dst, t_vec3 src);
 // subtract v1 from v2
 t_vec3				vec_sub(t_vec3 v1, t_vec3 v2);
 // scalar product of dst and f
-t_vec3				vec_scalar(t_vec3 dst, double mult);
+t_vec3				vec_scalar(t_vec3 dst, float mult);
 // cross product of v1 and v2
 t_vec3				vec_cross(t_vec3 v1, t_vec3 v2);
 // magnitude of the vector v
-double				vec_magnitude(t_vec3 vec);
+float				vec_magnitude(t_vec3 vec);
 // dot product of two vectors
-double				vec_dot(t_vec3 v1, t_vec3 v2);
+float				vec_dot(t_vec3 v1, t_vec3 v2);
 // normlizing a vector
 t_vec3				vec_normalize(t_vec3 src);
 
-double				distance(t_point3 *a, t_point3 *b);
+float				distance(t_point3 *a, t_point3 *b);
 bool				is_parallel_dot(t_vec3 v1, t_vec3 v2);
 
 // RAY
@@ -73,13 +73,13 @@ typedef struct s_ray
 }					t_ray;
 
 // returns point on r that is d units in front of r's origin.
-t_point3			ray_at(t_ray *r, double d);
+t_point3			ray_at(t_ray *r, float d);
 
 // SPHERE
 typedef struct s_sphere
 {
 	t_point3		center;
-	double			radius;
+	float			radius;
 	int				rgb;
 	t_color3		normalized_rgb;
 }					t_sphere;
@@ -87,15 +87,15 @@ typedef struct s_sphere
 // returns true if there is an intersection between ray and sp, stores the
 // point of the intersection in hit_point
 bool	sp_get_intersection(const t_sphere *sp, t_ray *ray,
-			double *t);
+			float *t);
 
 // CYLINDER
 typedef struct s_cylinder
 {
 	t_point3		center;
 	t_vec3			normal;
-	double			radius;
-	double			height;
+	float			radius;
+	float			height;
 	int				rgb;
 	t_color3		normalized_rgb;
 }	t_cylinder;
@@ -103,7 +103,7 @@ typedef struct s_cylinder
 // returns true if there is an intersection between ray and cy, stores the
 // point of the intersection in hit_point
 bool	cy_get_intersection(const t_cylinder *cy, t_ray *ray,
-			double *t);
+			float *t);
 
 // PLANE
 typedef struct s_plane
@@ -117,7 +117,7 @@ typedef struct s_plane
 // returns true if there is an intersection between ray and pl, stores the
 // point of the intersection in hit_point
 bool	pl_get_intersection(const t_plane *pl, t_ray *ray,
-			double *t);
+			float *t);
 
 typedef struct s_light
 {
@@ -129,14 +129,14 @@ typedef struct s_light
 
 typedef struct s_ambient_light
 {
-	double		brightness;
+	float		brightness;
 	int			rgb;
 	t_color3	normalized_rgb;
 }	t_ambient_light;
 
 typedef struct s_camera
 {
-	double		fov;
+	float		fov;
 	t_point3	viewpoint;
 	t_vec3		orientation;
 	t_vec3		forward;
@@ -149,10 +149,10 @@ typedef struct s_viewport
 	t_point3	center;
 	t_vec3		top_left;
 	/* choosen cuz mlx_image coordinates start at (0,0) top-left */
-	double		width;
-	double		height;
-	double		pxl_width;
-	double		pxl_height;
+	float		width;
+	float		height;
+	float		pxl_width;
+	float		pxl_height;
 }	t_viewport;
 
 typedef struct s_scene
@@ -197,7 +197,7 @@ int			encode_rgb(int red, int green, int blue);
 t_color3	decode_rgb(int color);
 void		normalize_all_colors(t_scene *sc);
 
-double		degree_to_radian(double degree);
+float		degree_to_radian(float degree);
 void		init_camera(t_camera *camera);
 void		init_viewport(t_viewport *viewport, t_camera *camera);
 t_point3	get_pixel_point(t_camera *camera, t_viewport *vp, int x,

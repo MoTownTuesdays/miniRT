@@ -6,16 +6,16 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/15 13:24:50 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/09/15 13:47:31 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/09/16 19:45:12 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "raytracer.h"
 
-static bool	sh_find_planes(t_ray *ray, t_scene *sc, double max_distance)
+static bool	sh_find_planes(t_ray *ray, t_scene *sc, float max_distance)
 {
 	int			i;
-	double		candidate_t;
+	float		candidate_t;
 
 	i = 0;
 	while (sc->planes && sc->planes[i])
@@ -28,10 +28,10 @@ static bool	sh_find_planes(t_ray *ray, t_scene *sc, double max_distance)
 	return (false);
 }
 
-static bool	sh_find_cylinders(t_ray *ray, t_scene *sc, double max_distance)
+static bool	sh_find_cylinders(t_ray *ray, t_scene *sc, float max_distance)
 {
 	int			i;
-	double		candidate_t;
+	float		candidate_t;
 
 	i = 0;
 	while (sc->cylinders && sc->cylinders[i])
@@ -44,10 +44,10 @@ static bool	sh_find_cylinders(t_ray *ray, t_scene *sc, double max_distance)
 	return (false);
 }
 
-static bool	sh_find_spheres(t_ray *ray, t_scene *sc, double max_distance)
+static bool	sh_find_spheres(t_ray *ray, t_scene *sc, float max_distance)
 {
 	int			i;
-	double		candidate_t;
+	float		candidate_t;
 
 	i = 0;
 	while (sc->spheres && sc->spheres[i])
@@ -60,7 +60,7 @@ static bool	sh_find_spheres(t_ray *ray, t_scene *sc, double max_distance)
 	return (false);
 }
 
-static bool	shadow_ray_is_blocked(t_ray ray, t_scene *sc, double max_dist)
+static bool	shadow_ray_is_blocked(t_ray ray, t_scene *sc, float max_dist)
 {
 	if (sh_find_planes(&ray, sc, max_dist))
 		return (true);
@@ -74,7 +74,7 @@ static bool	shadow_ray_is_blocked(t_ray ray, t_scene *sc, double max_dist)
 bool	is_lighted(t_scene *sc, t_point3 point)
 {
 	t_ray		ray;
-	double		max_distance;
+	float		max_distance;
 
 	ray.origin = sc->light.center;
 	ray.direction = vec_normalize(vec_sub(point, sc->light.center));

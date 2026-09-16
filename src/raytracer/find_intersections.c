@@ -6,14 +6,14 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/07 15:29:33 by pbindl            #+#    #+#             */
-/*   Updated: 2026/09/15 17:41:27 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/09/16 19:44:00 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "raytracer.h"
 
 static void	update_closest(t_spatial *target, t_spatial *candidate,
-		double candidate_t)
+		float candidate_t)
 {
 	if (target->ptr == NULL || candidate_t < target->distance)
 	{
@@ -27,7 +27,7 @@ static void	find_planes(t_ray *ray, t_scene *sc, t_spatial *target)
 {
 	int			i;
 	t_spatial	candidate;
-	double		candidate_t;
+	float		candidate_t;
 
 	i = 0;
 	while (sc->planes && sc->planes[i])
@@ -44,7 +44,7 @@ static void	find_cylinders(t_ray *ray, t_scene *sc, t_spatial *target)
 {
 	int			i;
 	t_spatial	candidate;
-	double		candidate_t;
+	float		candidate_t;
 
 	i = 0;
 	while (sc->cylinders && sc->cylinders[i])
@@ -61,7 +61,7 @@ static void	find_spheres(t_ray *ray, t_scene *sc, t_spatial *target)
 {
 	int			i;
 	t_spatial	candidate;
-	double		candidate_t;
+	float		candidate_t;
 
 	i = 0;
 	while (sc->spheres && sc->spheres[i])

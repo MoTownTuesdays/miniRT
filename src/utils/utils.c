@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/21 14:24:48 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/09/15 17:54:27 by pbindl           ###   ########.fr       */
+/*   Updated: 2026/09/16 19:55:12 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,18 +24,18 @@ t_color3	decode_rgb(int color)
 {
 	t_color3	out;
 
-	out.x = (double)((color >> 16) & 0xFF);
-	out.y = (double)((color >> 8) & 0xFF);
-	out.z = (double)(color & 0xFF);
+	out.x = (float)((color >> 16) & 0xFF);
+	out.y = (float)((color >> 8) & 0xFF);
+	out.z = (float)(color & 0xFF);
 	return (out);
 }
 
-double	degree_to_radian(double degree)
+float	degree_to_radian(float degree)
 {
 	return (degree * M_PI / 180);
 }
 
-static void	normalize_color(t_color3 *dst, int src, double brightness)
+static void	normalize_color(t_color3 *dst, int src, float brightness)
 {
 	*dst = vec_scalar(decode_rgb(src), brightness * 1.0 / 255.0);
 }

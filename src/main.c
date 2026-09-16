@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/19 12:34:57 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/09/15 18:05:51 by pbindl           ###   ########.fr       */
+/*   Updated: 2026/09/16 19:55:12 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,7 +42,7 @@ void	run_algo(t_scene *sc, t_img *img, t_viewport *vp)
 	}
 }
 
-double	get_time_ms(void)
+float	get_time_ms(void)
 {
 	struct timespec	ts;
 
@@ -52,8 +52,8 @@ double	get_time_ms(void)
 
 void	start_render(t_scene *sc, t_viewport *vp, t_mlx *mlx)
 {
-	double	start;
-	double	end;
+	float	start;
+	float	end;
 
 	init_camera(&sc->camera);
 	init_viewport(vp, &sc->camera);
@@ -86,10 +86,11 @@ int	main(int argc, char **argv)
 	if (!parse_rt_file(fd, &sc))
 	{
 		close(fd);
+		print_scene(&sc);
 		printf(PARSER_FAILURE_MSG);
 		exit(EXIT_FAILURE);
 	}
-	print_scene(&sc);
+	//print_scene(&sc);
 	normalize_all_colors(&sc);
 	close(fd);
 	start_render(&sc, &vp, &mlx);

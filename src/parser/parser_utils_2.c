@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/19 12:30:47 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/09/07 15:35:44 by pbindl           ###   ########.fr       */
+/*   Updated: 2026/09/16 19:55:12 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,7 +29,7 @@ bool	ft_isspace(char c)
 	return (c == 32 || (c >= 8 && c <= 11));
 }
 
-bool	verify_range(double n, double lower, double upper)
+bool	verify_range(float n, float lower, float upper)
 {
 	if (lower == upper)
 		return (true);

@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/09 19:05:04 by pbindl            #+#    #+#             */
-/*   Updated: 2026/09/15 17:17:57 by pbindl           ###   ########.fr       */
+/*   Updated: 2026/09/16 19:45:02 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,12 +48,12 @@ t_vec3	get_diffuse(t_spatial *spatial, t_light *light, t_vec3 light_color,
 	t_vec3	out;
 	t_vec3	light_dir;
 	t_vec3	normal;
-	double	diffuse_factor;
+	float	diffuse_factor;
 
 	normal = get_surface_normal(spatial, point);
 	surface_color_vec = get_color(spatial);
 	light_dir = vec_normalize(vec_sub(light->center, point));
-	diffuse_factor = fmax(0, vec_dot(normal, light_dir));
+	diffuse_factor = fmaxf(0, vec_dot(normal, light_dir));
 	out = vec_evil_mult(surface_color_vec, light_color);
 	out = vec_scalar(out, diffuse_factor);
 	return (out);

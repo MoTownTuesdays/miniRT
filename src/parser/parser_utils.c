@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/07 19:26:03 by pbindl            #+#    #+#             */
-/*   Updated: 2026/09/15 17:45:13 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/09/16 19:51:52 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,22 +21,22 @@ bool	skip_spaces(char **s)
 	return (**s != 0);
 }
 
-double	atof_range(char **s, double lower, double upper)
+float	atof_range(char **s, float lower, float upper)
 {
 	int		int_part;
 	int		sign;
-	double	fraction_part;
-	double	out;
+	float	fraction_part;
+	float	out;
 
 	int_part = atou_range(s, 0, 0, &sign);
 	if (**s != '.' || errno == EINVAL)
-		return ((double)int_part);
-	fraction_part = (double)ft_atoi(++(*s));
+		return ((float)int_part);
+	fraction_part = (float)ft_atoi(++(*s));
 	while (ft_isdigit(**s))
 		(*s)++;
 	out = abs(int_part);
 	if (fraction_part != 0)
-		out += fraction_part / pow(10.0, floor(log10(fraction_part)) + 1);
+		out += fraction_part / powf(10.0, floorf(log10f(fraction_part)) + 1);
 	if (!verify_range(out, lower, upper))
 		errno = EINVAL;
 	return (out * sign);
@@ -63,7 +63,7 @@ unsigned int	atou_range(char **s, int lower, int upper, int *sign)
 	return (out);
 }
 
-bool	parse_coords(char **s, t_vec3 *target, double lower, double upper)
+bool	parse_coords(char **s, t_vec3 *target, float lower, float upper)
 {
 	target->x = atof_range(s, 0, 0);
 	if (**s != ',')

@@ -6,13 +6,13 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/28 19:44:59 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/09/16 19:28:11 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/09/16 19:46:29 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "render.h"
 
-bool	set_closest_solution(double t1, double t2, double *solution)
+bool	set_closest_solution(float t1, float t2, float *solution)
 {
 	bool	t1_valid;
 	bool	t2_valid;
@@ -37,26 +37,26 @@ bool	set_closest_solution(double t1, double t2, double *solution)
 
 bool	solve_quadratic(t_quad *quad)
 {
-	double	sqrt_discriminant;
-	double	denominator;
+	float	sqrtf_discriminant;
+	float	denominator;
 
 	if (quad->a == 0)
 		return (false);
 	quad->discriminant = square(quad->b) - 4.0 * quad->a * quad->c;
 	if (quad->discriminant < EPSILON)
 		return (false);
-	sqrt_discriminant = sqrt(quad->discriminant);
+	sqrtf_discriminant = sqrtf(quad->discriminant);
 	denominator = 2.0 * quad->a;
-	quad->t1 = (-(quad->b) + sqrt_discriminant) / denominator;
-	quad->t2 = (-(quad->b) - sqrt_discriminant) / denominator;
+	quad->t1 = (-(quad->b) + sqrtf_discriminant) / denominator;
+	quad->t2 = (-(quad->b) - sqrtf_discriminant) / denominator;
 	return (true);
 }
 
 t_point3	get_pixel_point(t_camera *camera, t_viewport *vp, int x, int y)
 {
 	t_point3	point;
-	double		x_offset;
-	double		y_offset;
+	float		x_offset;
+	float		y_offset;
 
 	x_offset = (x + 0.5) * vp->pxl_width;
 	y_offset = (y + 0.5) * vp->pxl_height;

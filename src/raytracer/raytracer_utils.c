@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/07 15:11:27 by pbindl            #+#    #+#             */
-/*   Updated: 2026/09/15 17:44:04 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/09/16 19:50:47 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,7 @@
 t_vec3	get_surface_normal(t_spatial *spatial, t_point3 point)
 {
 	t_cylinder	*cy;
-	double		t;
+	float		t;
 	t_vec3		axis_point;
 
 	if (spatial->type == SphereType)
@@ -25,9 +25,9 @@ t_vec3	get_surface_normal(t_spatial *spatial, t_point3 point)
 	{
 		cy = (t_cylinder *)spatial->ptr;
 		t = vec_dot(vec_sub(point, cy->center), cy->normal);
-		if (fabs(t - cy->height / 2) <= EPSILON)
+		if (fabsf(t - cy->height / 2) <= EPSILON)
 			return (cy->normal);
-		if (fabs(t + cy->height / 2) <= EPSILON)
+		if (fabsf(t + cy->height / 2) <= EPSILON)
 			return (vec_scalar(cy->normal, -1));
 		axis_point = vec_add(cy->center, vec_scalar(cy->normal, t));
 		return (vec_normalize(vec_sub(point, axis_point)));
@@ -35,7 +35,7 @@ t_vec3	get_surface_normal(t_spatial *spatial, t_point3 point)
 	return (((t_plane *)spatial->ptr)->normal);
 }
 
-static double	distance_sqrd(t_point3 *a, t_point3 *b)
+static float	distance_sqrd(t_point3 *a, t_point3 *b)
 {
 	return (square(a->x - b->x) + square(a->y - b->y) + square(a->z - b->z));
 }
@@ -43,13 +43,13 @@ static double	distance_sqrd(t_point3 *a, t_point3 *b)
 t_vec3	get_direct_light(t_scene *sc, t_vec3 surface_normal, t_point3 point)
 {
 	t_vec3	light_dir;
-	double	d;
-	double	diffuse;
-	double	attenuation;
+	float	d;
+	float	diffuse;
+	float	attenuation;
 
 	light_dir = vec_normalize(vec_sub(sc->light.center, point));
 	d = distance_sqrd(&sc->light.center, &point);
-	// distance was changed to distance_sqrd so to avoid the unncesaary sqrt here
+	// distance was changed to distance_sqrd so to avoid the unncesaary sqrtf here
 	diffuse = fmax(0.0, vec_dot(surface_normal, light_dir));
 	attenuation = 1.0 / d;
 	return (vec_scalar(

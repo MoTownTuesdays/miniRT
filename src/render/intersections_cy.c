@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/28 12:59:54 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/09/16 19:31:00 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/09/16 19:50:47 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,20 +17,20 @@
 static void    cy_set_quadratic_values(const t_cylinder *cy, const t_ray *ray,
                 t_vec3 *oc, t_quad *quad);
 static bool    check_walls(const t_cylinder *cy, t_quad *quad,
-                double *solution);
+                float *solution);
 static void    cy_set_cap_plane(const t_cylinder *cy, t_plane *cy_cap, t_vec3 h);
 static bool    is_solution_in_cap(const t_cylinder *cy, t_ray *ray,
-                const t_plane *cy_cap, double *solution);
+                const t_plane *cy_cap, float *solution);
 
 bool    cy_get_intersection(const t_cylinder *cy, t_ray *ray,
-            double *t)
+            float *t)
 {
 	t_quad    quad;
 	t_vec3    oc;
 	t_plane    cy_cap;
-	double    solution;
-	double    cap_solution;
-	
+	float    solution;
+	float    cap_solution;
+
 	solution = -1.0;
 	cy_set_quadratic_values(cy, ray, &oc, &quad);
 	if (solve_quadratic(&quad))
@@ -49,15 +49,15 @@ bool    cy_get_intersection(const t_cylinder *cy, t_ray *ray,
 	return (true);
 }
 
-static bool    check_walls(const t_cylinder *cy, t_quad *quad, double *solution)
+static bool    check_walls(const t_cylinder *cy, t_quad *quad, float *solution)
 {
-    double    axis_distance;
+    float    axis_distance;
 
     axis_distance = quad->oc_dot_n + quad->t1 * quad->d_dot_n;
-    if (quad->t1 <= EPSILON || fabs(axis_distance) > cy->height / 2.0)
+    if (quad->t1 <= EPSILON || fabsf(axis_distance) > cy->height / 2.0)
         quad->t1 = -1.0;
     axis_distance = quad->oc_dot_n + quad->t2 * quad->d_dot_n;
-    if (quad->t2 <= EPSILON || fabs(axis_distance) > cy->height / 2.0)
+    if (quad->t2 <= EPSILON || fabsf(axis_distance) > cy->height / 2.0)
         quad->t2 = -1.0;
     return (set_closest_solution(quad->t1, quad->t2, solution));
 }
@@ -70,11 +70,11 @@ static void    cy_set_cap_plane(const t_cylinder *cy, t_plane *cy_cap, t_vec3 h)
 }
 
 static bool    is_solution_in_cap(const t_cylinder *cy, t_ray *ray,
-        const t_plane *cy_cap, double *solution)
+        const t_plane *cy_cap, float *solution)
 {
     t_point3    hit;
     t_vec3        diff;
-    double        t;
+    float        t;
 
     if (!pl_get_intersection(cy_cap, ray, &t))
         return (false);
