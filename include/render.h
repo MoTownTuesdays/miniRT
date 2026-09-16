@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/07 14:54:56 by pbindl            #+#    #+#             */
-/*   Updated: 2026/09/10 18:32:18 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/09/15 18:21:08 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,7 +31,5 @@ typedef struct s_quadratic_solution
 
 bool		set_closest_solution(double t1, double t2, double *solution);
 bool		solve_quadratic(t_quad *quad);
-void		cy_set_quadratic_values(const t_cylinder *cy, const t_ray *ray,
-				t_vec3 *oc, t_quad *quad);
 
 #endif

@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/28 19:44:59 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/09/15 16:47:47 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/09/16 19:28:11 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,6 +40,8 @@ bool	solve_quadratic(t_quad *quad)
 	double	sqrt_discriminant;
 	double	denominator;
 
+	if (quad->a == 0)
+		return (false);
 	quad->discriminant = square(quad->b) - 4.0 * quad->a * quad->c;
 	if (quad->discriminant < EPSILON)
 		return (false);
@@ -48,20 +50,6 @@ bool	solve_quadratic(t_quad *quad)
 	quad->t1 = (-(quad->b) + sqrt_discriminant) / denominator;
 	quad->t2 = (-(quad->b) - sqrt_discriminant) / denominator;
 	return (true);
-}
-
-void	cy_set_quadratic_values(const t_cylinder *cy, const t_ray *ray,
-		t_vec3 *oc, t_quad *quad)
-{
-	// vec_dot(ray->direction, ray->direction) == 1 since it was normalized
-	*oc = vec_sub(ray->origin, cy->center);
-	quad->d_dot_n = vec_dot(ray->direction, cy->normal);
-	;
-	quad->oc_dot_n = vec_dot(*oc, cy->normal);
-	quad->a = 1.0 - square(quad->d_dot_n);
-	quad->b = 2.0 * (vec_dot(ray->direction, *oc) - quad->d_dot_n
-			* quad->oc_dot_n);
-	quad->c = vec_dot(*oc, *oc) - square(quad->oc_dot_n) - square(cy->radius);
 }
 
 t_point3	get_pixel_point(t_camera *camera, t_viewport *vp, int x, int y)

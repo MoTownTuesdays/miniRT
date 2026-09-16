@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/19 11:50:17 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/09/15 17:43:33 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/09/16 19:27:58 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,22 +22,7 @@ t_vec3	vec_cross(t_vec3 v1, t_vec3 v2)
 	return (result);
 }
 
-/*
-t_vec3	vec_normalize(t_vec3 src)
-{
-	double	magnitude;
-
-	magnitude = vec_magnitude(src);
-	if (magnitude == 0)
-		return (src);
-	src.x /= magnitude;
-	src.y /= magnitude;
-	src.z /= magnitude;
-	return (src);
-}
-	*/
-
-t_vec3	vec_normalize(t_vec3 src)
+t_vec3 vec_normalize(t_vec3 src)
 {
 	double	len_sq;
 	double	inv_len;
@@ -45,7 +30,7 @@ t_vec3	vec_normalize(t_vec3 src)
 	len_sq = vec_dot(src, src);
 	inv_len = 1.0 / sqrt(len_sq);
 	inv_len *= len_sq != 0;
-	return (vec_scalar(src, inv_len));
+    return (vec_scalar(src, inv_len));
 }
 
 double	distance(t_point3 *a, t_point3 *b)
