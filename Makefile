@@ -63,16 +63,16 @@ $(LIBFT):
 
 $(MLX):
 	@if [ ! -d "$(MLX_DIR)" ]; then \
-		printf "$(BLUE)[GIT]$(RESET) Cloning MiniLibX...\n"; \
+		printf "$(BLUE)[GIT]$(RESET) $(CYAN)Cloning MiniLibX...\n$(RESET)"; \
 		git clone $(MLX_REPO) $(MLX_DIR); \
 	fi
-	@printf "$(BLUE)[MAKE]$(RESET) Building MiniLibX...\n"
-	@$(MAKE) -C $(MLX_DIR)
+	@printf "$(BLUE)[MAKE]$(RESET) $(YELLOW)[Building MiniLibX...]$(RESET)\n"
+	@$(MAKE) -s -C $(MLX_DIR)
 
 clean:
 	@$(RM) $(OBJ_DIR)
 	@printf "$(YELLOW)[CLEAN]$(RESET) object directory removed\n"
-	@$(MAKE) -C $(LIBFT_DIR) clean
+	@$(MAKE) -s -C $(LIBFT_DIR) clean
 	@if [ -d "$(MLX_DIR)" ]; then \
 		$(MAKE) -C $(MLX_DIR) clean; \
 	fi
@@ -80,7 +80,7 @@ clean:
 fclean: clean
 	@$(RM) $(NAME)
 	@printf "$(RED)[FCLEAN]$(RESET) $(NAME) removed\n"
-	@$(MAKE) -C $(LIBFT_DIR) fclean
+	@$(MAKE) -s -C $(LIBFT_DIR) fclean
 	@$(RM) $(MLX_DIR)
 	@printf "$(RED)[FCLEAN]$(RESET) MiniLibX removed\n"
 

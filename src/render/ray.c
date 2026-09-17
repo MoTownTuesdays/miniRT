@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/19 17:18:59 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/09/16 19:45:46 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/09/17 16:48:40 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,7 @@ t_ray	make_ray(t_camera *camera, t_point3 pixel_point)
 	return (ray);
 }
 
-t_point3	ray_at(t_ray *r, float d)
+inline t_point3	ray_at(t_ray *r, double d)
 {
 	return (vec_add(r->origin, vec_scalar(r->direction, d)));
 }

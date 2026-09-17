@@ -6,13 +6,13 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/09 19:05:04 by pbindl            #+#    #+#             */
-/*   Updated: 2026/09/16 19:45:02 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/09/17 16:47:48 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "raytracer.h"
 
-static t_vec3	vec_evil_mult(t_vec3 a, t_vec3 b)
+static t_color3	vec_evil_mult(t_vec3 a, t_vec3 b)
 {
 	a.x *= b.x;
 	a.y *= b.y;
@@ -20,7 +20,7 @@ static t_vec3	vec_evil_mult(t_vec3 a, t_vec3 b)
 	return (a);
 }
 
-t_vec3	get_color(t_spatial *spatial)
+t_color3	get_color(t_spatial *spatial)
 {
 	if (spatial->type == PlaneType)
 		return (vec_scalar(decode_rgb(((t_plane *)spatial->ptr)->rgb), 1.0
@@ -33,7 +33,7 @@ t_vec3	get_color(t_spatial *spatial)
 				/ 255));
 }
 
-t_vec3	get_ambient(t_spatial *spatial, t_vec3 ambient_color)
+t_color3	get_ambient(t_spatial *spatial, t_vec3 ambient_color)
 {
 	t_vec3	surface_color_vec;
 
@@ -41,19 +41,19 @@ t_vec3	get_ambient(t_spatial *spatial, t_vec3 ambient_color)
 	return (vec_evil_mult(surface_color_vec, ambient_color));
 }
 
-t_vec3	get_diffuse(t_spatial *spatial, t_light *light, t_vec3 light_color,
+t_color3	get_diffuse(t_spatial *spatial, t_light *light, t_vec3 light_color,
 		t_point3 point)
 {
-	t_vec3	surface_color_vec;
-	t_vec3	out;
-	t_vec3	light_dir;
-	t_vec3	normal;
-	float	diffuse_factor;
+	t_color3	surface_color_vec;
+	t_color3	out;
+	t_vec3		light_dir;
+	t_vec3		normal;
+	double		diffuse_factor;
 
 	normal = get_surface_normal(spatial, point);
 	surface_color_vec = get_color(spatial);
 	light_dir = vec_normalize(vec_sub(light->center, point));
-	diffuse_factor = fmaxf(0, vec_dot(normal, light_dir));
+	diffuse_factor = fmax(0, vec_dot(normal, light_dir));
 	out = vec_evil_mult(surface_color_vec, light_color);
 	out = vec_scalar(out, diffuse_factor);
 	return (out);

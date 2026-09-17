@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/07 19:23:31 by pbindl            #+#    #+#             */
-/*   Updated: 2026/09/15 17:44:54 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/09/17 16:48:40 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 
 bool	parse_ambient_lighting(char *s, t_ambient_light *ambient_light)
 {
-	float	ratio;
+	double	ratio;
 	int		color;
 
 	if (*s != '-' && !ft_isdigit(*s) && !ft_isspace(*s))

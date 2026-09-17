@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/19 11:50:17 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/09/16 19:50:47 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/09/17 17:15:33 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,27 +24,21 @@ t_vec3	vec_cross(t_vec3 v1, t_vec3 v2)
 
 t_vec3 vec_normalize(t_vec3 src)
 {
-	float	len_sq;
-	float	inv_len;
+	double	len_sq;
+	double	inv_len;
 
 	len_sq = vec_dot(src, src);
-	inv_len = 1.0 / sqrtf(len_sq);
+	inv_len = 1.0 / sqrt(len_sq);
 	inv_len *= len_sq != 0;
     return (vec_scalar(src, inv_len));
 }
 
-float	distance(t_point3 *a, t_point3 *b)
-{
-	return (sqrtf(square(a->x - b->x) + square(a->y - b->y) + square(a->z
-				- b->z)));
-}
-
-float	square(float x)
+double	square(double x)
 {
 	return (x * x);
 }
 
 bool	is_parallel_dot(t_vec3 v1, t_vec3 v2)
 {
-	return (fabsf(vec_dot(v1, v2)) > 1 - EPSILON);
+	return (fabs(vec_dot(v1, v2)) > 1 - EPS_LOW);
 }

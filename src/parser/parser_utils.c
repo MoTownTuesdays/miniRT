@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/07 19:26:03 by pbindl            #+#    #+#             */
-/*   Updated: 2026/09/16 19:51:52 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/09/17 16:48:40 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,17 +21,17 @@ bool	skip_spaces(char **s)
 	return (**s != 0);
 }
 
-float	atof_range(char **s, float lower, float upper)
+double	atof_range(char **s, double lower, double upper)
 {
 	int		int_part;
 	int		sign;
-	float	fraction_part;
-	float	out;
+	double	fraction_part;
+	double	out;
 
 	int_part = atou_range(s, 0, 0, &sign);
 	if (**s != '.' || errno == EINVAL)
-		return ((float)int_part);
-	fraction_part = (float)ft_atoi(++(*s));
+		return ((double)int_part);
+	fraction_part = (double)ft_atoi(++(*s));
 	while (ft_isdigit(**s))
 		(*s)++;
 	out = abs(int_part);
@@ -63,7 +63,7 @@ unsigned int	atou_range(char **s, int lower, int upper, int *sign)
 	return (out);
 }
 
-bool	parse_coords(char **s, t_vec3 *target, float lower, float upper)
+bool	parse_coords(char **s, t_vec3 *target, double lower, double upper)
 {
 	target->x = atof_range(s, 0, 0);
 	if (**s != ',')

@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/19 12:34:57 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/09/16 19:55:12 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/09/17 16:48:40 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,7 +42,7 @@ void	run_algo(t_scene *sc, t_img *img, t_viewport *vp)
 	}
 }
 
-float	get_time_ms(void)
+double	get_time_ms(void)
 {
 	struct timespec	ts;
 
@@ -52,8 +52,8 @@ float	get_time_ms(void)
 
 void	start_render(t_scene *sc, t_viewport *vp, t_mlx *mlx)
 {
-	float	start;
-	float	end;
+	double	start;
+	double	end;
 
 	init_camera(&sc->camera);
 	init_viewport(vp, &sc->camera);

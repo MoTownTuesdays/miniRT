@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/07 14:56:17 by pbindl            #+#    #+#             */
-/*   Updated: 2026/09/16 19:55:12 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/09/17 16:48:30 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,7 @@ typedef enum e_spatial_type
 typedef struct s_spatial
 {
 	t_spatial_type	type;
-	float			distance;
+	double			distance;
 	void			*ptr;
 }	t_spatial;
 
