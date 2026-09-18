@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/07 19:26:03 by pbindl            #+#    #+#             */
-/*   Updated: 2026/09/15 17:45:13 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/09/17 16:48:40 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,7 +36,7 @@ double	atof_range(char **s, double lower, double upper)
 		(*s)++;
 	out = abs(int_part);
 	if (fraction_part != 0)
-		out += fraction_part / pow(10.0, floor(log10(fraction_part)) + 1);
+		out += fraction_part / powf(10.0, floorf(log10f(fraction_part)) + 1);
 	if (!verify_range(out, lower, upper))
 		errno = EINVAL;
 	return (out * sign);

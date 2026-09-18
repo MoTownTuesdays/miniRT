@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/28 19:44:59 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/09/16 19:28:11 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/09/17 17:15:33 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,8 +17,8 @@ bool	set_closest_solution(double t1, double t2, double *solution)
 	bool	t1_valid;
 	bool	t2_valid;
 
-	t1_valid = (t1 > EPSILON);
-	t2_valid = (t2 > EPSILON);
+	t1_valid = (t1 > EPS_LOW);
+	t2_valid = (t2 > EPS_LOW);
 	if (t1_valid && t2_valid)
 	{
 		if (t1 < t2)
@@ -43,7 +43,7 @@ bool	solve_quadratic(t_quad *quad)
 	if (quad->a == 0)
 		return (false);
 	quad->discriminant = square(quad->b) - 4.0 * quad->a * quad->c;
-	if (quad->discriminant < EPSILON)
+	if (quad->discriminant < 0.0)
 		return (false);
 	sqrt_discriminant = sqrt(quad->discriminant);
 	denominator = 2.0 * quad->a;

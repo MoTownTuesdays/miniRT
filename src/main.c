@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/19 12:34:57 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/09/15 18:05:51 by pbindl           ###   ########.fr       */
+/*   Updated: 2026/09/18 14:17:08 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -90,7 +90,7 @@ int	main(int argc, char **argv)
 		printf(ERROR_TEMPLATE, PARSER_FAILURE_MSG);
 		exit(EXIT_FAILURE);
 	}
-	print_scene(&sc);
+	//print_scene(&sc);
 	normalize_all_colors(&sc);
 	close(fd);
 	start_render(&sc, &vp, &mlx);

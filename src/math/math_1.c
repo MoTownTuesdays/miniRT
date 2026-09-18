@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/19 11:50:17 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/09/16 19:27:58 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/09/17 17:15:33 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,12 +33,6 @@ t_vec3 vec_normalize(t_vec3 src)
     return (vec_scalar(src, inv_len));
 }
 
-double	distance(t_point3 *a, t_point3 *b)
-{
-	return (sqrt(square(a->x - b->x) + square(a->y - b->y) + square(a->z
-				- b->z)));
-}
-
 double	square(double x)
 {
 	return (x * x);
@@ -46,5 +40,5 @@ double	square(double x)
 
 bool	is_parallel_dot(t_vec3 v1, t_vec3 v2)
 {
-	return (fabs(vec_dot(v1, v2)) > 1 - EPSILON);
+	return (fabs(vec_dot(v1, v2)) > 1 - EPS_LOW);
 }

@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/07 15:11:27 by pbindl            #+#    #+#             */
-/*   Updated: 2026/09/15 17:44:04 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/09/17 17:14:37 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,9 +25,9 @@ t_vec3	get_surface_normal(t_spatial *spatial, t_point3 point)
 	{
 		cy = (t_cylinder *)spatial->ptr;
 		t = vec_dot(vec_sub(point, cy->center), cy->normal);
-		if (fabs(t - cy->height / 2) <= EPSILON)
+		if (fabs(t - cy->height / 2) < EPS_HIGH)
 			return (cy->normal);
-		if (fabs(t + cy->height / 2) <= EPSILON)
+		if (fabs(t + cy->height / 2) < EPS_HIGH)
 			return (vec_scalar(cy->normal, -1));
 		axis_point = vec_add(cy->center, vec_scalar(cy->normal, t));
 		return (vec_normalize(vec_sub(point, axis_point)));

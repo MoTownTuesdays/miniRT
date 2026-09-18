@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/07 19:09:54 by pbindl            #+#    #+#             */
-/*   Updated: 2026/09/08 16:19:36 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/09/17 16:48:17 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,7 +37,7 @@ bool	parse_light(char *s, t_light *light);
 bool	parse_plane(char *s, t_plane ***planes);
 bool	parse_cylinder(char *s, t_cylinder ***cylinders);
 bool	parse_sphere(char *s, t_sphere ***spheres);
-bool verify_range(double n, double lower, double upper);
+bool	verify_range(double n, double lower, double upper);
 
 bool	check_duplicate(char *identifier);
 char	*get_identifier(char **s);

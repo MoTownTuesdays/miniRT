@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/21 14:24:48 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/09/15 17:54:27 by pbindl           ###   ########.fr       */
+/*   Updated: 2026/09/17 16:48:40 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,9 +24,9 @@ t_color3	decode_rgb(int color)
 {
 	t_color3	out;
 
-	out.x = (double)((color >> 16) & 0xFF);
-	out.y = (double)((color >> 8) & 0xFF);
-	out.z = (double)(color & 0xFF);
+	out.x = ((color >> 16) & 0xFF);
+	out.y = ((color >> 8) & 0xFF);
+	out.z = (color & 0xFF);
 	return (out);
 }
 
