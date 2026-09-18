@@ -1,7 +1,7 @@
 NAME		= miniRT
 
 CC			= cc
-CFLAGS		= -Wall -Wextra -Werror -g -O3
+CFLAGS		= -Wall -Wextra -Werror -g -O3 -MD
 
 RM			= rm -rf
 MAKEFLAGS	+= --no-print-directory
@@ -87,3 +87,4 @@ fclean: clean
 re: fclean all
 
 .PHONY: all clean fclean re
+-include $(OBJ:.o=.d)
