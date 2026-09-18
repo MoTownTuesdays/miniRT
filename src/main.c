@@ -16,6 +16,7 @@
 #include <time.h>
 #include <unistd.h>
 
+#define ERROR_TEMPLATE "Error\n%s"
 #define PARSER_FAILURE_MSG "parser failed\n"
 #define MAX_BOUNCES 5
 
@@ -82,11 +83,11 @@ int	main(int argc, char **argv)
 	ft_bzero(&sc, sizeof(t_scene));
 	fd = open(argv[1], O_RDONLY);
 	if (fd < 0)
-		return (printf("File not found.\n"), EXIT_FAILURE);
+		return (printf(ERROR_TEMPLATE, "File not found.\n"), EXIT_FAILURE);
 	if (!parse_rt_file(fd, &sc))
 	{
 		close(fd);
-		printf(PARSER_FAILURE_MSG);
+		printf(ERROR_TEMPLATE, PARSER_FAILURE_MSG);
 		exit(EXIT_FAILURE);
 	}
 	print_scene(&sc);

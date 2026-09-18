@@ -23,23 +23,23 @@
 # include <stdio.h>
 # include <stdlib.h>
 
-# define WINDOW_NAME	"MiniRT"
-# define WIN_WIDTH		1920.0
-# define WIN_HEIGHT 	1080.0
-# define KEY_ESC		65307
+# define WINDOW_NAME "MiniRT"
+# define WIN_WIDTH 1920.0
+# define WIN_HEIGHT 1080.0
+# define KEY_ESC 65307
 
-# define WHITE			0xFFFFFF
-# define BLACK			0
+# define WHITE 0xFFFFFF
+# define BLACK 0
 
-# define EPSILON		1e-4
+# define EPSILON 1e-4
 
 // VECTOR
 typedef struct s_vec3
 {
-	double	x;
-	double	y;
-	double	z;
-}	t_vec3;
+	double			x;
+	double			y;
+	double			z;
+}					t_vec3;
 
 // use for when it's point and not a vector
 typedef t_vec3		t_point3;
@@ -86,8 +86,8 @@ typedef struct s_sphere
 
 // returns true if there is an intersection between ray and sp, stores the
 // point of the intersection in hit_point
-bool	sp_get_intersection(const t_sphere *sp, t_ray *ray,
-			double *t);
+bool				sp_get_intersection(const t_sphere *sp, t_ray *ray,
+						double *t);
 
 // CYLINDER
 typedef struct s_cylinder
@@ -98,12 +98,12 @@ typedef struct s_cylinder
 	double			height;
 	int				rgb;
 	t_color3		normalized_rgb;
-}	t_cylinder;
+}					t_cylinder;
 
 // returns true if there is an intersection between ray and cy, stores the
 // point of the intersection in hit_point
-bool	cy_get_intersection(const t_cylinder *cy, t_ray *ray,
-			double *t);
+bool				cy_get_intersection(const t_cylinder *cy, t_ray *ray,
+						double *t);
 
 // PLANE
 typedef struct s_plane
@@ -112,48 +112,48 @@ typedef struct s_plane
 	t_vec3			normal;
 	int				rgb;
 	t_color3		normalized_rgb;
-}	t_plane;
+}					t_plane;
 
 // returns true if there is an intersection between ray and pl, stores the
 // point of the intersection in hit_point
-bool	pl_get_intersection(const t_plane *pl, t_ray *ray,
-			double *t);
+bool				pl_get_intersection(const t_plane *pl, t_ray *ray,
+						double *t);
 
 typedef struct s_light
 {
-	t_point3	center;
-	float		brightness;
-	int			rgb;
-	t_color3	normalized_rgb;
-}	t_light;
+	t_point3		center;
+	float			brightness;
+	int				rgb;
+	t_color3		normalized_rgb;
+}					t_light;
 
 typedef struct s_ambient_light
 {
-	double		brightness;
-	int			rgb;
-	t_color3	normalized_rgb;
-}	t_ambient_light;
+	double			brightness;
+	int				rgb;
+	t_color3		normalized_rgb;
+}					t_ambient_light;
 
 typedef struct s_camera
 {
-	double		fov;
-	t_point3	viewpoint;
-	t_vec3		orientation;
-	t_vec3		forward;
-	t_vec3 		right; /* vec pointing horizontally across camera's view */
-	t_vec3 		up;    /* camera's actual up direction */
-}	t_camera;
+	double			fov;
+	t_point3		viewpoint;
+	t_vec3			orientation;
+	t_vec3			forward;
+	t_vec3 right; /* vec pointing horizontally across camera's view */
+	t_vec3 up;    /* camera's actual up direction */
+}					t_camera;
 
 typedef struct s_viewport
 {
-	t_point3	center;
-	t_vec3		top_left;
+	t_point3		center;
+	t_vec3			top_left;
 	/* choosen cuz mlx_image coordinates start at (0,0) top-left */
-	double		width;
-	double		height;
-	double		pxl_width;
-	double		pxl_height;
-}	t_viewport;
+	double			width;
+	double			height;
+	double			pxl_width;
+	double			pxl_height;
+}					t_viewport;
 
 typedef struct s_scene
 {
@@ -166,9 +166,9 @@ typedef struct s_scene
 	t_viewport		viewport;
 }					t_scene;
 
-void	scene_free(t_scene *scene);
-bool	parse_rt_file(int fd, t_scene *sc);
-void	print_scene(const t_scene *scene);
+void				scene_free(t_scene *scene);
+bool				parse_rt_file(int fd, t_scene *sc);
+void				print_scene(const t_scene *scene);
 
 typedef struct s_img
 {
@@ -181,28 +181,28 @@ typedef struct s_img
 
 typedef struct s_mlx_data
 {
-	void	*mlx_ptr;
-	void	*win_ptr;
-	t_img	img;
-}	t_mlx;
+	void			*mlx_ptr;
+	void			*win_ptr;
+	t_img			img;
+}					t_mlx;
 
 // to init the mlx_win
-bool	init_mlx(t_mlx *data);
-int		handle_key(int keycode, void *param);
-int		handle_close(t_mlx *data);
-void	put_pixel(t_img *img, int x, int y, int color);
+bool				init_mlx(t_mlx *data);
+int					handle_key(int keycode, void *param);
+int					handle_close(t_mlx *data);
+void				put_pixel(t_img *img, int x, int y, int color);
 
 // This simply encodes red, green, and blue values into returned integer.
-int			encode_rgb(int red, int green, int blue);
-t_color3	decode_rgb(int color);
-void		normalize_all_colors(t_scene *sc);
+int					encode_rgb(int red, int green, int blue);
+t_color3			decode_rgb(int color);
+void				normalize_all_colors(t_scene *sc);
 
-double		degree_to_radian(double degree);
-void		init_camera(t_camera *camera);
-void		init_viewport(t_viewport *viewport, t_camera *camera);
-t_point3	get_pixel_point(t_camera *camera, t_viewport *vp, int x,
-				int y);
-t_ray		make_ray(t_camera *camera, t_point3 pixel_point);
-int			raytracer(t_scene *sc, t_ray ray);
+double				degree_to_radian(double degree);
+void				init_camera(t_camera *camera);
+void				init_viewport(t_viewport *viewport, t_camera *camera);
+t_point3			get_pixel_point(t_camera *camera, t_viewport *vp, int x,
+						int y);
+t_ray				make_ray(t_camera *camera, t_point3 pixel_point);
+int					raytracer(t_scene *sc, t_ray ray);
 
 #endif
