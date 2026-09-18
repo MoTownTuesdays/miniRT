@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/15 16:38:56 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/09/18 14:16:29 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/09/18 15:04:53 by mhamedin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,8 +24,8 @@
 # include <stdlib.h>
 
 # define WINDOW_NAME	"MiniRT"
-# define WIN_WIDTH		1920.0
-# define WIN_HEIGHT		1080.0
+# define WIN_WIDTH		800.0
+# define WIN_HEIGHT		600.0
 # define KEY_ESC		65307
 
 # define WHITE			0xFFFFFF

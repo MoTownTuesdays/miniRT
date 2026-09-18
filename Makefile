@@ -1,12 +1,13 @@
 NAME		= miniRT
 
 CC			= cc
-CFLAGS		= -Wall -Wextra -Werror -g -O3 -MD
+CFLAGS		= -Wall -Wextra -Werror -g -O3
+DEP_FLAGS	= -MMD -MP -MF
 
 RM			= rm -rf
 MAKEFLAGS	+= --no-print-directory
 
-LIBFLAGS	= -lm -lXext -lX11
+LIBFLAGS	= -lm -lX11
 
 MLX_DIR		= minilibx-linux
 MLX_REPO	= https://github.com/42paris/minilibx-linux.git
@@ -17,6 +18,7 @@ LIBFT		= $(LIBFT_DIR)/libft.a
 
 SRC_DIR		= src
 OBJ_DIR		= obj
+DEP_DIR		= dep
 INC_DIR		= include
 
 INCLUDES	= -I$(INC_DIR) \
@@ -35,6 +37,7 @@ include $(SRC_DIR)/utils/export.mk
 include $(SRC_DIR)/math/export.mk
 
 OBJ			= $(addprefix $(OBJ_DIR)/,$(SRC:.c=.o))
+DEPS		= $(addprefix $(DEP_DIR)/,$(SRC:.c=.d))
 
 # Colors
 
@@ -54,11 +57,12 @@ $(NAME): $(OBJ) $(LIBFT) $(MLX)
 
 $(OBJ_DIR)/%.o: %.c
 	@mkdir -p $(dir $@)
-	@$(CC) $(CFLAGS) $(INCLUDES) -c $< -o $@
+	@mkdir -p $(dir $(DEP_DIR)/$(@F:.o=.d))
+	@$(CC) $(CFLAGS) $(INCLUDES) $(DEP_FLAGS) $(DEP_DIR)/$(@F:.o=.d) -c $< -o $@
 	@printf "$(BLUE)[CC]$(RESET) $(YELLOW)%s$(RESET) has been compiled\n" "$(@F:.o=)"
 
 $(LIBFT):
-	@printf "$(BLUE)[MAKE]$(RESET) Building libft...\n"
+	@printf "$(BLUE)[MAKE]$(RESET) $(RED)Building libft...$(RESET)\n"
 	@$(MAKE) -C $(LIBFT_DIR)
 
 $(MLX):
@@ -70,8 +74,8 @@ $(MLX):
 	@$(MAKE) -s -C $(MLX_DIR)
 
 clean:
-	@$(RM) $(OBJ_DIR)
-	@printf "$(YELLOW)[CLEAN]$(RESET) object directory removed\n"
+	@$(RM) $(OBJ_DIR) $(DEP_DIR)
+	@printf "$(YELLOW)[CLEAN]$(RESET) object and dependancy directory removed\n"
 	@$(MAKE) -s -C $(LIBFT_DIR) clean
 	@if [ -d "$(MLX_DIR)" ]; then \
 		$(MAKE) -s -C $(MLX_DIR) clean; \
@@ -85,6 +89,8 @@ fclean: clean
 	@printf "$(RED)[FCLEAN]$(RESET) MiniLibX removed\n"
 
 re: fclean all
+
+-include $(DEPS)
 
 .PHONY: all clean fclean re
 -include $(OBJ:.o=.d)
