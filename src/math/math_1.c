@@ -22,7 +22,7 @@ t_vec3	vec_cross(t_vec3 v1, t_vec3 v2)
 	return (result);
 }
 
-t_vec3 vec_normalize(t_vec3 src)
+t_vec3	vec_normalize(t_vec3 src)
 {
 	double	len_sq;
 	double	inv_len;
@@ -30,7 +30,7 @@ t_vec3 vec_normalize(t_vec3 src)
 	len_sq = vec_dot(src, src);
 	inv_len = 1.0 / sqrt(len_sq);
 	inv_len *= len_sq != 0;
-    return (vec_scalar(src, inv_len));
+	return (vec_scalar(src, inv_len));
 }
 
 double	square(double x)

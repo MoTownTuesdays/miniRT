@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/19 12:34:57 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/09/18 14:17:08 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/09/18 15:08:12 by pbindl           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -83,14 +83,13 @@ int	main(int argc, char **argv)
 	ft_bzero(&sc, sizeof(t_scene));
 	fd = open(argv[1], O_RDONLY);
 	if (fd < 0)
-		return (printf(ERROR_TEMPLATE, "File not found.\n"), EXIT_FAILURE);
+		return (printf(ERROR_TEMPLATE, "Can't open file.\n"), EXIT_FAILURE);
 	if (!parse_rt_file(fd, &sc))
 	{
 		close(fd);
 		printf(ERROR_TEMPLATE, PARSER_FAILURE_MSG);
 		exit(EXIT_FAILURE);
 	}
-	//print_scene(&sc);
 	normalize_all_colors(&sc);
 	close(fd);
 	start_render(&sc, &vp, &mlx);

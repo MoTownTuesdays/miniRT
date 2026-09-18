@@ -49,10 +49,8 @@ t_vec3	get_direct_light(t_scene *sc, t_vec3 surface_normal, t_point3 point)
 
 	light_dir = vec_normalize(vec_sub(sc->light.center, point));
 	d = distance_sqrd(&sc->light.center, &point);
-	// distance was changed to distance_sqrd so to avoid the unncesaary sqrt here
 	diffuse = fmax(0.0, vec_dot(surface_normal, light_dir));
 	attenuation = 1.0 / d;
-	return (vec_scalar(
-			vec_scalar(sc->light.normalized_rgb, diffuse),
+	return (vec_scalar(vec_scalar(sc->light.normalized_rgb, diffuse),
 			DEFAULT_ALBEDO * attenuation));
 }

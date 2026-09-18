@@ -13,7 +13,7 @@
 #ifndef RENDER_H
 # define RENDER_H
 
-#include "minirt.h"
+# include "minirt.h"
 
 # define VIEWPORT_DISTANCE 1
 

@@ -6,7 +6,7 @@
 /*   By: mhamedin <mhamedin@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/25 16:16:41 by mhamedin          #+#    #+#             */
-/*   Updated: 2026/09/17 17:15:33 by mhamedin         ###   ########.fr       */
+/*   Updated: 2026/09/18 15:09:13 by pbindl           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,6 @@ bool	sp_get_intersection(const t_sphere *sp, t_ray *ray, double *t)
 	t_vec3	oc;
 
 	oc = vec_sub(ray->origin, sp->center);
-	// this vec_dot(ray->direction, ray->direction) == 1
 	quad.a = 1.0;
 	quad.b = 2.0 * vec_dot(ray->direction, oc);
 	quad.c = vec_dot(oc, oc) - square((double)sp->radius);
