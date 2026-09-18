@@ -7,7 +7,7 @@ DEP_FLAGS	= -MMD -MP -MF
 RM			= rm -rf
 MAKEFLAGS	+= --no-print-directory
 
-LIBFLAGS	= -lm -lX11
+LIBFLAGS	= -lm -lXext -lX11
 
 MLX_DIR		= minilibx-linux
 MLX_REPO	= https://github.com/42paris/minilibx-linux.git
@@ -37,7 +37,7 @@ include $(SRC_DIR)/utils/export.mk
 include $(SRC_DIR)/math/export.mk
 
 OBJ			= $(addprefix $(OBJ_DIR)/,$(SRC:.c=.o))
-DEPS		= $(addprefix $(DEP_DIR)/,$(SRC:.c=.d))
+DEPS		= $(addprefix $(DEP_DIR)/,$(notdir (SRC:.c=.d)))
 
 # Colors
 
@@ -93,4 +93,3 @@ re: fclean all
 -include $(DEPS)
 
 .PHONY: all clean fclean re
--include $(OBJ:.o=.d)
