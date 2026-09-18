@@ -74,7 +74,8 @@ clean:
 	@printf "$(YELLOW)[CLEAN]$(RESET) object directory removed\n"
 	@$(MAKE) -s -C $(LIBFT_DIR) clean
 	@if [ -d "$(MLX_DIR)" ]; then \
-		$(MAKE) -C $(MLX_DIR) clean; \
+		$(MAKE) -s
+		\-C $(MLX_DIR) clean; \
 	fi
 
 fclean: clean
