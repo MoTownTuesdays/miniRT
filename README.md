@@ -106,13 +106,13 @@ Headers are split by domain rather than kept in a single file:
 
 ## Resources
 
---[Computer Graphics from scratch, Part 1 ] <https://www.gabrielgambetta.com/computer-graphics-from-scratch/02-basic-raytracing.html>
---[Pixel drawing with the minilibx] <https://aurelienbrabant.fr/blog/pixel-drawing-with-the-minilibx#finding-the-pixels-first-bytes-address>
---[WIKI of Lambertian reflectance] <https://en.wikipedia.org/wiki/Lambertian_reflectance>
---[Pixel drawing with the minilibx]<https://aurelienbrabant.fr/blog/pixel-drawing-with-the-minilibx#finding-the-pixels-first-bytes-address>
---[Building a miniRT — 42 Project Part 1]<https://medium.com/@iremoztimur/building-a-minirt-42-project-part-1-ae7a00aebdb9>
---[Building a miniRT — 42 Project Part 2]<https://medium.com/@iremoztimur/minirt-shading-algorithms-part-2-6c46e6d81fbd>
---[A Ray Tracer - Part 1]<https://www.purplealienplanet.com/node/20>
+--[Computer Graphics from scratch, Part 1 ] <https://www.gabrielgambetta.com/computer-graphics-from-scratch/02-basic-raytracing.html>. 
+--[Pixel drawing with the minilibx] <https://aurelienbrabant.fr/blog/pixel-drawing-with-the-minilibx#finding-the-pixels-first-bytes-address>. 
+--[WIKI of Lambertian reflectance] <https://en.wikipedia.org/wiki/Lambertian_reflectance>. 
+--[Pixel drawing with the minilibx]<https://aurelienbrabant.fr/blog/pixel-drawing-with-the-minilibx#finding-the-pixels-first-bytes-address>. 
+--[Building a miniRT — 42 Project Part 1]<https://medium.com/@iremoztimur/building-a-minirt-42-project-part-1-ae7a00aebdb9>. 
+--[Building a miniRT — 42 Project Part 2]<https://medium.com/@iremoztimur/minirt-shading-algorithms-part-2-6c46e6d81fbd>. 
+--[A Ray Tracer - Part 1]<https://www.purplealienplanet.com/node/20>. 
 
 ## AI Usage
 
